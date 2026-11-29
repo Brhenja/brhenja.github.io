@@ -121,6 +121,8 @@ button.keycap:hover { background: rgb(var(--tan-rgb) / .3); }
 .doc h1::after { content: ""; position: absolute; left: 0; bottom: 0; width: 280px; max-width: 100%; height: 3px; background: linear-gradient(90deg, var(--tan), rgb(var(--tan-rgb) / 0)); }
 .doc h2 { margin: 34px 0 12px; font: 700 20px/1 var(--display); letter-spacing: .14em; text-transform: uppercase; color: var(--tan); }
 .doc p { margin: 0 0 14px; color: var(--cream); max-width: 62ch; }
+.doc p a, .doc .fig figcaption a, .doc li a, .doc dd a { color: var(--tan); text-underline-offset: 3px; }
+.doc p a:hover, .doc li a:hover { color: var(--cream); }
 .doc .note { font-size: 15px; color: var(--dim); }
 .now { display: grid; grid-template-columns: max-content 1fr; gap: 8px 22px; margin: 0; }
 .now dt { font: 500 13px var(--display); letter-spacing: .1em; text-transform: uppercase; color: var(--tan); padding-top: 4px; }
@@ -245,6 +247,10 @@ a.row:hover, a.row:focus-visible { background: rgb(var(--tan-rgb) / .2); transfo
 #totop { display: none; }
 .box .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; background: #1a0f06; }
 .box.has-shot .art { display: none; }
+.box.fit-contain .shot { object-fit: contain; object-position: 50% 50%; }
+.doc .fig { margin: 18px 0 20px; }
+.doc .fig img { display: block; width: 100%; max-width: 100%; height: auto; border: 3px solid var(--tan); box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .3), 0 4px 0 rgba(0, 0, 0, .35); background: #1a0f06; }
+.doc .fig figcaption { margin-top: 8px; font-size: 15px; color: var(--dim); }
 .box .icon.round { image-rendering: auto; border-radius: 50%; width: 58%; top: 43%; }
 .games.wide { --ww: clamp(240px, calc((100vh - 340px) * 1.6), 400px); grid-template-columns: repeat(auto-fit, var(--ww)); }
 .games.wide .box { aspect-ratio: 16 / 10; }

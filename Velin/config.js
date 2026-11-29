@@ -90,6 +90,8 @@ window.SITE = {
   },
   "news": [],
   "newsFile": "news.js",
+  "newsExports": [],
+  "redirects": {},
   "cats": [
     {
       "id": "inicio",
@@ -110,6 +112,20 @@ window.SITE = {
         {
           "type": "p",
           "text": "Cada instancia tiene su propia carpeta, Java se descarga solo, funciona con Fabric, Forge, Quilt y NeoForge, y podés buscar mods, modpacks, resource packs y shaders de Modrinth y CurseForge sin salir del launcher."
+        },
+        {
+          "type": "h2",
+          "text": "Liviano de verdad"
+        },
+        {
+          "type": "p",
+          "text": "Abiertos los tres a la vez, Velin usa **0,2 % de CPU y 1,1 MB de memoria**, frente a 0,5 % y 5,4 MB de Prism Launcher y 75,4 % y 128,5 MB de Battly Launcher. [Más detalles](#rendimiento)"
+        },
+        {
+          "type": "img",
+          "src": "assets/launchers_comparacion.png",
+          "alt": "Administrador de tareas de Windows: Velin usa 0,2% de CPU y 1,1 MB de memoria; Prism Launcher 0,5% y 5,4 MB; Battly Launcher 75,4% y 128,5 MB",
+          "caption": "Administrador de tareas de Windows con los tres launchers abiertos."
         },
         {
           "type": "h2",
@@ -215,6 +231,62 @@ window.SITE = {
       ]
     },
     {
+      "id": "rendimiento",
+      "label": "Rendimiento",
+      "type": "page",
+      "wide": true,
+      "blocks": [
+        {
+          "type": "h1",
+          "text": "Rendimiento"
+        },
+        {
+          "type": "p",
+          "text": "Velin está pensado para gastar lo mínimo mientras no estás jugando. Esta es una medición real en el Administrador de tareas de Windows con Velin, Prism Launcher y Battly Launcher abiertos al mismo tiempo."
+        },
+        {
+          "type": "img",
+          "src": "assets/launchers_comparacion.png",
+          "alt": "Administrador de tareas de Windows: Velin usa 0,2% de CPU y 1,1 MB de memoria; Prism Launcher 0,5% y 5,4 MB; Battly Launcher 75,4% y 128,5 MB",
+          "caption": "Administrador de tareas de Windows con los tres launchers abiertos."
+        },
+        {
+          "type": "features",
+          "columns": [
+            {
+              "title": "Velin",
+              "items": [
+                "CPU: **0,2 %**",
+                "Memoria: **1,1 MB**",
+                "Disco: 0 MB/s"
+              ]
+            },
+            {
+              "title": "Prism Launcher",
+              "items": [
+                "CPU: 0,5 %",
+                "Memoria: 5,4 MB",
+                "Disco: 0 MB/s"
+              ]
+            },
+            {
+              "title": "Battly Launcher",
+              "items": [
+                "CPU: 75,4 %",
+                "Memoria: 128,5 MB",
+                "Disco: 0,1 MB/s"
+              ]
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "style": "note",
+          "text": "Los valores varían según el equipo y el momento de la medición."
+        }
+      ]
+    },
+    {
       "id": "galeria",
       "label": "Galería",
       "type": "grid",
@@ -286,6 +358,28 @@ window.SITE = {
             "motif": "stripes",
             "seed": 207
           }
+        },
+        {
+          "name": "Rendimiento",
+          "kind": "Captura",
+          "desc": "Rendimiento de Velin vs. Battly y Prism.",
+          "art": {
+            "a": 28,
+            "b": 28,
+            "motif": "rings",
+            "seed": 5
+          },
+          "links": [
+            {
+              "label": "Ver en grande",
+              "url": "assets/launchers_comparacion.png"
+            }
+          ],
+          "img": "assets/launchers_comparacion.png",
+          "tags": [
+            "Rendimiento"
+          ],
+          "fit": true
         },
         {
           "name": "Review del launcher",

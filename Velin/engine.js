@@ -89,6 +89,11 @@
       }).join("") + "</div>";
     },
     defs: function (b) { return '<dl class="now">' + (b.items || []).map(function (i) { return "<dt>" + esc(i.term) + "</dt><dd>" + inline(i.text) + "</dd>"; }).join("") + "</dl>"; },
+    img: function (b) {
+      if (!b.src) return "";
+      var im = '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || b.caption || "") + '" loading="lazy">';
+      return '<figure class="fig">' + (b.link === false ? im : '<a href="' + esc(safeUrl(b.src)) + '" target="_blank" rel="noopener">' + im + "</a>") + (b.caption ? "<figcaption>" + inline(b.caption) + "</figcaption>" : "") + "</figure>";
+    },
     html: function (b) { return b.html || ""; }
   };
   function renderPage(c) {
@@ -188,6 +193,7 @@
         im.src = it.icon;
       }
       if (it.img) {
+        if (it.fit) el.classList.add("fit-contain");
         var sh = new Image(); sh.className = "shot"; sh.alt = "";
         sh.onerror = function () { if (it.imgFallback && sh.src.indexOf(it.imgFallback) < 0) sh.src = it.imgFallback; };
         sh.onload = function () { el.classList.add("has-shot"); if (!it.keepGlyph) glyph.hidden = true; if (!sh.parentNode) thumb.insertBefore(sh, glyph); };
