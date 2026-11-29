@@ -2,6 +2,7 @@
 (function () {
   "use strict";
   var C = window.siteMerge(window.SITE_DEFAULTS, window.SITE || {});
+  if (window.SITE_NEWS) C.news = window.SITE_NEWS;   // novedades compartidas (news.js)
   var T = C.theme, UI = C.ui, R = C.release, cats = C.cats || [];
   var $ = function (s) { return document.querySelector(s); };
   var state = { cat: 0, sel: {} };
@@ -145,11 +146,12 @@
   /* ---------- Categorías, secciones y paneles ---------- */
   function isGrid(c) { return c.type === "grid"; }
   function isSec(c) { return c.type === "section"; }
+  function isLink(c) { return c.type === "link"; }
   var curSec = null;   // sección abierta (null = menú principal)
   function curList() { return curSec ? (curSec.cats || []) : cats; }
   function allCats(arr, out) { out = out || []; (arr || []).forEach(function (c) { out.push(c); if (isSec(c)) allCats(c.cats, out); }); return out; }
   allCats(cats).forEach(function (c) {
-    if (isSec(c)) return;
+    if (isSec(c) || isLink(c)) return;
     var sec = document.createElement("section");
     sec.setAttribute("role", "tabpanel"); sec.hidden = true;
     if (isGrid(c)) { sec.innerHTML = '<div class="games' + (c.wide ? " wide" : "") + '"></div>'; c._games = sec.firstChild; c._sel = 0; }
@@ -162,7 +164,7 @@
       var b = document.createElement("button");
       b.className = "pill"; b.type = "button"; b.setAttribute("role", "tab");
       b.innerHTML = '<span class="label">' + esc(c.label) + "</span>" + (isGrid(c) ? '<span class="count">' + (c.items || []).length + "</span>" : "");
-      b.addEventListener("click", function () { show(curSec, curList().indexOf(c)); sfx(); });
+      b.addEventListener("click", function () { if (isLink(c)) { sfx(); location.href = c.url; return; } show(curSec, curList().indexOf(c)); sfx(); });
       pills.appendChild(b); c._tab = b;
     });
   }
@@ -235,6 +237,7 @@
     var l = curList(); if (!l.length) return;
     i = (i + l.length) % l.length;
     if (isSec(l[i])) return show(l[i], 0);
+    if (isLink(l[i])) { location.href = l[i].url; return; }
     state.cat = i;
     allCats(cats).forEach(function (c) { if (c._panel) c._panel.hidden = true; });
     l.forEach(function (c, k) { c._tab.setAttribute("aria-selected", k === i ? "true" : "false"); });
@@ -247,7 +250,7 @@
   /* Paso con Q/E: en el menú principal se saltean las secciones */
   function step(d) {
     var l = curList(), i = state.cat, n = l.length;
-    for (var k = 0; k < n; k++) { i = (i + d + n) % n; if (!isSec(l[i])) break; }
+    for (var k = 0; k < n; k++) { i = (i + d + n) % n; if (!isSec(l[i]) && !isLink(l[i])) break; }
     show(curSec, i);
   }
 
@@ -322,12 +325,18 @@
     var h = (location.hash || "").slice(1); if (C.aliases && C.aliases[h]) h = C.aliases[h];
     var p = h.split("/");
     for (var k = 0; k < cats.length; k++) if (cats[k].id === p[0]) {
+      if (isLink(cats[k])) return null;
       if (!isSec(cats[k])) return { sec: null, i: k };
       var sub = cats[k].cats || [], j = 0; for (var m = 0; m < sub.length; m++) if (sub[m].id === p[1]) j = m;
       return { sec: cats[k], i: j };
     }
     return null;
   }
+  (function () {   // enlaces viejos tipo #velin/funciones -> Velin/#funciones
+    var h = (location.hash || "").slice(1); if (C.aliases && C.aliases[h]) h = C.aliases[h];
+    var p = h.split("/"), rd = C.redirects || {};
+    if (p[0] && rd[p[0]] != null) location.replace(rd[p[0]] + (p[1] ? "#" + p.slice(1).join("/") : ""));
+  })();
   var r0 = fromHash(); show(r0 ? r0.sec : null, r0 ? r0.i : 0);
   window.addEventListener("hashchange", function () {
     var r = fromHash();

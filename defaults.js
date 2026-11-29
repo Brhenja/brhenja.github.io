@@ -29,6 +29,9 @@
     },
     aliases: {},
     news: [],
+    newsFile: "",
+    newsExports: [],
+    redirects: {},
     cats: []
   };
 
