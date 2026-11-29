@@ -220,9 +220,9 @@ window.SITE = {
               "title": "Interfaz",
               "items": [
                 "Ventana propia sin bordes de Windows",
-                "Temas personalizables en .json (Velin medieval y Flash)",
-                "Español e inglés",
-                "Música de fondo con interruptor, sonido de click y pantalla de inicio opcional",
+                "Temas personalizables en .json (Medieval, Flash, Black & White)",
+                "Español, ingles y varios mas.",
+                "Sonido de click y pantalla de inicio opcional",
                 "Proxy opcional"
               ]
             }
