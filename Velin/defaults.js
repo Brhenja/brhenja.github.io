@@ -1,7 +1,7 @@
 /* Valores por defecto de la configuración y utilidades compartidas por las tres páginas.
    Lo que no esté en config.js se toma de acá. */
 (function (root) {
-  var FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap";
+  var FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap";
   var DEFAULTS = {
     mode: "",            // "" = página con el motor completo; "app" = HTML propio que solo usa el tema (VelinPaint)
     meta: { lang: "es", title: "", description: "", url: "", image: "", icon: "icon.png", ogTitle: "", twitterCard: "summary", alternates: [] },
@@ -14,7 +14,7 @@
       btnTop: "#8f5d2d", btnBottom: "#5f3a1b", btnHoverTop: "#9a6630", btnHoverBottom: "#6b4322",
       btnBorder: "#e0b27a", btnText: "#fff6e4",
       fontsUrl: FONTS,
-      titleFont: "Cinzel", displayFont: "Cinzel", bodyFont: "Space Grotesk", baseSize: 16,
+      titleFont: "Cinzel", displayFont: "Cinzel", bodyFont: "Cinzel", baseSize: 16, depth: "d25", bgStyle: "wood",
       radius: 14, glassBlur: 10, glassAlpha: 0.6, borderAlpha: 0.27
     },
     fx: {
@@ -75,6 +75,7 @@
       "--glass-a": num(T.glassAlpha, 0.6), "--line-a": num(T.borderAlpha, 0.27)
     };
     for (var k in v) r.setProperty(k, v[k]);
+    var cl = document.documentElement.classList; cl.toggle("d25", T.depth === "d25"); cl.toggle("wood", T.bgStyle === "wood");
     if (T.fontsUrl && !document.querySelector('link[href="' + String(T.fontsUrl).replace(/"/g, "") + '"]')) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = T.fontsUrl; document.head.appendChild(l);
     }

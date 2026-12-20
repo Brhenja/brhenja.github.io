@@ -27,11 +27,11 @@ body{display:flex;flex-direction:column;overflow:hidden;font:400 14px/1.35 var(-
 #right{border-left:1px solid var(--line)}
 h2{font:600 11px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin:20px 0 8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-button{font:500 13px/1.2 var(--body);color:var(--cream);background:rgb(var(--tan-rgb)/.12);border:1px solid var(--line);border-radius:9px;padding:8px 6px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s,color .15s}
+button{font:500 12px/1.2 var(--body);letter-spacing:0;min-width:0;color:var(--cream);background:rgb(var(--tan-rgb)/.12);border:1px solid var(--line);border-radius:9px;padding:8px 6px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s,color .15s}
 button:hover{background:rgb(var(--tan-rgb)/.26);border-color:var(--line-strong)}
 button:disabled{opacity:.55;cursor:wait}
 button.on{background:var(--cream);border-color:var(--cream);color:#2a1a0d;font-weight:600}
-button.pri{background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));border-color:var(--btn-border);color:var(--btn-text);font-weight:600;box-shadow:0 2px 0 rgb(0 0 0/.4)}
+button.pri{background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));border-color:var(--btn-border);color:var(--btn-text);font-weight:600;box-shadow:0 2px 0 rgb(0 0 0/.4);background-image:var(--noise),linear-gradient(180deg,var(--btn-top),var(--btn-bottom));background-size:140px 140px,auto}
 button.pri:hover{background:linear-gradient(180deg,var(--btn-hot-top),var(--btn-hot-bottom))}
 #colors{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
 #bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
@@ -88,6 +88,8 @@ input[type=color]{width:100%;height:30px;padding:0;border:1px solid var(--line);
   #colors{grid-template-columns:repeat(10,1fr)}
 }
 @media (prefers-reduced-motion:reduce){button,.ly{transition:none}}
+.btn, .btn:not(.o) { font-size: 12.5px; letter-spacing: .03em; padding: 9px 10px; animation: none; }
+.btn:not(.o) { background-size: 140px 140px, auto, auto, 100% 100%; }
 </style>
 </head>
 <body>

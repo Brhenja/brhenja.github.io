@@ -27,10 +27,10 @@ window.SITE = {
     "btnHoverBottom": "#6b4322",
     "btnBorder": "#e0b27a",
     "btnText": "#fff6e4",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap",
     "titleFont": "Cinzel",
     "displayFont": "Cinzel",
-    "bodyFont": "Space Grotesk",
+    "bodyFont": "Cinzel",
     "baseSize": 16,
     "radius": 14,
     "glassBlur": 10,
@@ -97,7 +97,9 @@ window.SITE = {
     "preguntas": "velin/preguntas",
     "galeria": "velin/galeria",
     "paint": "extras",
-    "velinpaint": "extras"
+    "velinpaint": "extras",
+    "contacto": "sobre-mi",
+    "proximamente": "sobre-mi"
   },
   "news": [
     {
@@ -260,9 +262,9 @@ window.SITE = {
               "image": "youtube.svg",
               "kicker": "Videos",
               "title": "YouTube",
-              "text": "Reviews y videos de Velin en mi canal Brhenjaj.",
+              "text": "Reviews y videos de Velin en mi canal Brhenja.",
               "label": "Ver canal",
-              "url": "https://www.youtube.com/@Brhenjaj"
+              "url": "https://www.youtube.com/@Brhenja"
             }
           ],
           "size": "big"
@@ -418,39 +420,6 @@ window.SITE = {
       ]
     },
     {
-      "id": "proximamente",
-      "label": "Próximamente",
-      "type": "page",
-      "blocks": [
-        {
-          "type": "h1",
-          "eyebrow": "Lo que viene",
-          "text": "Próximamente"
-        },
-        {
-          "type": "p",
-          "text": "Proyectos que voy a hacer. Sin fechas: salen cuando salen."
-        },
-        {
-          "type": "defs",
-          "items": [
-            {
-              "term": "Velin",
-              "text": "Actualizaciones del launcher."
-            },
-            {
-              "term": "Mod de optimización",
-              "text": "Para Minecraft Java."
-            },
-            {
-              "term": "Sistema operativo",
-              "text": "Un proyecto largo, recién en idea."
-            }
-          ]
-        }
-      ]
-    },
-    {
       "id": "sobre-mi",
       "label": "Sobre mí",
       "type": "page",
@@ -488,24 +457,39 @@ window.SITE = {
               "text": "Español, Ingles y 13 mas que me da paja nombrar."
             },
             {
-              "term": "Próximamente",
-              "text": "Actualizaciones de Velin, un mod de optimizacion Y un sistema operativo.."
-            },
-            {
               "term": "Ayudantes a la causa",
               "text": "Sujeto 1122 :)"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "contacto",
-      "label": "Contacto",
-      "type": "page",
-      "blocks": [
+        },
         {
-          "type": "h1",
+          "type": "h2",
+          "eyebrow": "Lo que viene",
+          "text": "Próximamente"
+        },
+        {
+          "type": "p",
+          "text": "Proyectos que voy a hacer. Sin fechas: salen cuando salen."
+        },
+        {
+          "type": "defs",
+          "items": [
+            {
+              "term": "Velin",
+              "text": "Actualizaciones del launcher."
+            },
+            {
+              "term": "Mod de optimización",
+              "text": "Para Minecraft Java."
+            },
+            {
+              "term": "Sistema operativo",
+              "text": "Un proyecto largo, recién en idea."
+            }
+          ]
+        },
+        {
+          "type": "h2",
           "eyebrow": "Escribime",
           "text": "Contacto"
         },

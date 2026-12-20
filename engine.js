@@ -233,6 +233,7 @@
   function moveInd() {
     var c = cur(), t = c && c._tab;
     if (!t || !t.isConnected || !t.offsetWidth) { ind.style.opacity = 0; return; }
+    try { var pp = t.parentNode; if (pp.scrollWidth > pp.clientWidth + 2) pp.scrollTo({ left: t.offsetLeft - (pp.clientWidth - t.offsetWidth) / 2, behavior: "smooth" }); } catch (x) {}
     ind.style.opacity = 1; ind.style.width = t.offsetWidth + "px"; ind.style.transform = "translateX(" + t.offsetLeft + "px)";
     if (!ind.classList.contains("on")) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.add("on"); }); });
   }
