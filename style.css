@@ -385,9 +385,9 @@ html.wood body::after { opacity: .4; }
 
 /* clavos: capas de fondo en las esquinas */
 html.wood .glass, html.wood .doc > p, html.wood .doc > h1, html.wood .doc > h2, html.wood .doc > .hd, html.wood .hero-copy, html.wood .doc .head-note {
-  --nail: radial-gradient(circle at 38% 34%, #f8e9c9 0 13%, #c99f62 34%, #6c4925 68%, rgb(0 0 0 / .6) 72% 100%);
+  --nail: radial-gradient(circle closest-side at 42% 38%, #fff3d6 0 9%, #dcb06e 28%, #a37640 55%, #5a3a18 76%, rgb(0 0 0 / .6) 88%, transparent 100%);
   background-image: var(--nail), var(--nail), var(--nail), var(--nail), linear-gradient(180deg, rgb(70 44 22 / .96), rgb(36 22 11 / .98));
-  background-size: 11px 11px, 11px 11px, 11px 11px, 11px 11px, auto;
+  background-size: 19px 19px, 19px 19px, 19px 19px, 19px 19px, auto;
   background-position: left 9px top 9px, right 9px top 9px, left 9px bottom 9px, right 9px bottom 9px, 0 0;
   background-repeat: no-repeat;
 }
