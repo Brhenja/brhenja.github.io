@@ -12,8 +12,8 @@ window.SITE = {
   },
   "brand": "Brhenja",
   "theme": {
-    "bgDark": "#2a1a0d",
-    "bgMid": "#4a2f17",
+    "bgDark": "#1d1109",
+    "bgMid": "#3a2412",
     "bgLight": "#6b4521",
     "tan": "#c4955f",
     "cream": "#f1e2c4",
@@ -21,14 +21,21 @@ window.SITE = {
     "deep": "#140a03",
     "shade": "#1e1208",
     "bootBg": "#1d1109",
-    "btnTop": "#8a5a2b",
-    "btnBottom": "#5e3a1a",
-    "btnHoverTop": "#a06b35",
-    "btnHoverBottom": "#6e4521",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=MedievalSharp&display=swap",
+    "btnTop": "#8f5d2d",
+    "btnBottom": "#5f3a1b",
+    "btnHoverTop": "#9a6630",
+    "btnHoverBottom": "#6b4322",
+    "btnBorder": "#e0b27a",
+    "btnText": "#fff6e4",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap",
+    "titleFont": "MedievalSharp",
     "displayFont": "Cinzel",
-    "bodyFont": "MedievalSharp",
-    "baseSize": 17
+    "bodyFont": "Space Grotesk",
+    "baseSize": 16,
+    "radius": 14,
+    "glassBlur": 10,
+    "glassAlpha": 0.6,
+    "borderAlpha": 0.27
   },
   "fx": {
     "boot": {
@@ -37,7 +44,7 @@ window.SITE = {
     },
     "dust": {
       "enabled": true,
-      "max": 60,
+      "max": 40,
       "color": "245,196,120"
     },
     "artGold": "36,58%,64%"
@@ -249,6 +256,26 @@ window.SITE = {
             "seed": 77
           }
         }
+      ],
+      "head": [
+        {
+          "type": "hero",
+          "eyebrow": "Portfolio",
+          "title": "Brhenja",
+          "lead": "Proyectos de Minecraft y optimización: un launcher, una página para dibujar y algunos videos.",
+          "buttons": [
+            {
+              "label": "Ver Velin",
+              "url": "Velin/",
+              "same": true
+            },
+            {
+              "label": "Mi GitHub",
+              "url": "https://github.com/Brhenja",
+              "ghost": true
+            }
+          ]
+        }
       ]
     },
     {
@@ -298,6 +325,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Actualizaciones",
           "text": "Novedades"
         },
         {
@@ -312,6 +340,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Quién soy",
           "text": "Sobre mí"
         },
         {
@@ -360,6 +389,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Escribime",
           "text": "Contacto"
         },
         {
@@ -386,5 +416,6 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "brandIcon": ""
 };

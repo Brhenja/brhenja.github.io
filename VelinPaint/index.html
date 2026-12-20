@@ -3,52 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VelinPaint</title>
+<title>VelinPaint — Editor de dibujo pixelado</title>
+<meta name="description" content="Editor de dibujo pixelado en el navegador: pinceles, capas, animación por cuadros y exportación a PNG y GIF.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VelinPaint">
+<meta property="og:url" content="https://brhenja.github.io/VelinPaint/">
+<link rel="stylesheet" href="base.css">
+<script src="defaults.js"></script>
+<script src="config.js"></script>
+<script>siteApplyTheme((window.SITE||{}).theme)</script>
 <style>
 @font-face{font-family:'MedievalSharp';src:url('MedievalSharp.ttf') format('truetype');font-display:swap}
-:root{--t:#d8c6ae;--t2:#9c8670;--line:#4a3426;--hi:#5b3b27;--cu:#c08550}
-*{box-sizing:border-box}
-html,body{height:100%;margin:0}
-body{font:15px/1.3 'MedievalSharp',Georgia,serif;color:var(--t);background:linear-gradient(160deg,#150d09,#27180f 50%,#3d261a) fixed;display:grid;grid-template-columns:216px minmax(0,1fr) 240px;overflow:hidden}
-.panel{background:linear-gradient(180deg,#2a1c14,#1b110c);padding:16px 14px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
+/* Los colores, fuentes, botones y la barra superior vienen de base.css (tema en config.js). Acá solo el layout de la app. */
+html,body{height:100%}
+.nav-in{max-width:none}
+body{display:flex;flex-direction:column;overflow:hidden;font:400 14px/1.35 var(--body)}
+#app{flex:1;min-height:0;display:grid;grid-template-columns:236px minmax(0,1fr) 256px}
+.panel{background:rgb(var(--deep-rgb)/.5);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));padding:6px 14px calc(18px + env(safe-area-inset-bottom));overflow-y:auto;min-height:0}
 #left{border-right:1px solid var(--line)}
 #right{border-left:1px solid var(--line)}
-h1{font-size:26px;font-weight:400;letter-spacing:.03em;margin:0 0 6px;color:#ecdcc4}
-h2{font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--t2);margin:18px 0 7px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-button{font:inherit;color:var(--t);background:#33221a;border:1px solid var(--line);border-radius:4px;padding:6px;cursor:pointer;text-align:center}
-button:hover{background:#3d2a20}button:disabled{opacity:.6;cursor:wait}
-button.on{background:var(--hi);border-color:var(--cu);color:#fff3e0}
-#colors{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
-#bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
-#colors i,#bgs i{aspect-ratio:1;border-radius:2px;border:1px solid rgba(0,0,0,.45);cursor:pointer;display:block}
-#colors i.sel,#bgs i.sel{outline:2px solid var(--cu);outline-offset:1px;z-index:1}
+h2{font:600 11px/1.3 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--tan);margin:20px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+button{font:500 13px/1.2 var(--body);color:var(--cream);background:rgb(var(--tan-rgb)/.12);border:1px solid var(--line);border-radius:9px;padding:8px 6px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s,color .15s}
+button:hover{background:rgb(var(--tan-rgb)/.26);border-color:var(--line-strong)}
+button:disabled{opacity:.55;cursor:wait}
+button.on{background:var(--cream);border-color:var(--cream);color:#2a1a0d;font-weight:600}
+button.pri{background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));border-color:var(--btn-border);color:var(--btn-text);font-weight:600;box-shadow:0 2px 0 rgb(0 0 0/.4)}
+button.pri:hover{background:linear-gradient(180deg,var(--btn-hot-top),var(--btn-hot-bottom))}
+#colors{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+#bgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#colors i,#bgs i{aspect-ratio:1;border-radius:5px;border:1px solid rgba(0,0,0,.45);cursor:pointer;display:block}
+#colors i.sel,#bgs i.sel{outline:2px solid var(--cream);outline-offset:1px;z-index:1}
 .row{display:flex;align-items:center;gap:8px;margin-top:8px}
-.row label{width:62px;color:var(--t2);font-size:13px}
-input[type=range]{flex:1;accent-color:var(--cu);min-width:0}
-input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--line);border-radius:4px;background:none;margin-top:8px}
-#layers{display:flex;flex-direction:column;gap:4px;margin-bottom:6px;max-height:260px;overflow-y:auto}
-.ly{display:flex;align-items:center;gap:6px;padding:4px 6px;border:1px solid var(--line);border-radius:4px;background:#2b1c14;cursor:pointer}
-.ly.on{background:var(--hi);border-color:var(--cu)}
+.row label{width:62px;color:var(--dim);font-size:13px}
+input[type=range]{flex:1;accent-color:var(--tan);min-width:0}
+input[type=color]{width:100%;height:30px;padding:0;border:1px solid var(--line);border-radius:8px;background:none;margin-top:8px;cursor:pointer}
+#layers{display:flex;flex-direction:column;gap:5px;margin-bottom:8px;max-height:260px;overflow-y:auto}
+.ly{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px solid var(--line);border-radius:9px;background:rgb(var(--tan-rgb)/.08);cursor:pointer;transition:background .15s}
+.ly:hover{background:rgb(var(--tan-rgb)/.16)}
+.ly.on{background:rgb(var(--tan-rgb)/.3);border-color:var(--cream)}
 .ly span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ly select{font:inherit;font-size:12px;background:#1b110c;color:var(--t);border:1px solid var(--line);border-radius:3px;max-width:88px}
-.ly input{accent-color:var(--cu)}
-.row select{flex:1;min-width:0;font:inherit;font-size:13px;background:#1b110c;color:var(--t);border:1px solid var(--line);border-radius:3px;padding:4px}
-.row button{padding:4px 8px}
+.ly input{accent-color:var(--tan)}
+.row select{flex:1;min-width:0;font:inherit;font-size:13px;background:rgb(var(--deep-rgb)/.7);color:var(--cream);border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.row button{padding:5px 10px}
 .row select:disabled,.row button:disabled{opacity:.45;cursor:default}
 #mid{display:flex;flex-direction:column;min-width:0;min-height:0}
 #stage{flex:1;min-height:0;padding:14px 14px 8px;display:flex}
-#wrap{flex:1;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#efe3cf;box-shadow:0 8px 30px rgba(0,0,0,.45);position:relative;isolation:isolate;touch-action:none;cursor:crosshair}
-#anim{margin:0 14px 14px;padding:8px 10px 10px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,#2a1c14,#1b110c)}
-#anim h2{margin:0 0 6px}
-.bar{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.bar label{display:flex;align-items:center;gap:6px;color:var(--t2);font-size:13px}
+#wrap{flex:1;border:1px solid var(--line-strong);border-radius:10px;overflow:hidden;background:#efe3cf;box-shadow:0 14px 40px rgba(0,0,0,.5);position:relative;isolation:isolate;touch-action:none;cursor:crosshair}
+#anim{margin:0 14px 14px;padding:10px 12px 12px;border:1px solid var(--line);border-radius:var(--radius);background:rgb(var(--deep-rgb)/.5);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+#anim h2{margin:0 0 8px}
+.bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.bar label{display:flex;align-items:center;gap:6px;color:var(--dim);font-size:13px}
 .bar input[type=range]{flex:none;width:84px}
-#fcount{color:var(--t2);font-size:13px;margin-left:auto}
-#tl{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;position:relative}
-.th{flex:none;cursor:pointer;text-align:center;font-size:12px;color:var(--t2)}
-.th canvas{display:block;border:2px solid var(--line);border-radius:2px;image-rendering:pixelated}
-.th.cur canvas{border-color:var(--cu)}.th.cur{color:var(--t)}
+#fcount{color:var(--dim);font-size:13px;margin-left:auto}
+#tl{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;position:relative}
+.th{flex:none;cursor:pointer;text-align:center;font-size:12px;color:var(--dim)}
+.th canvas{display:block;border:2px solid var(--line);border-radius:4px;image-rendering:pixelated}
+.th.cur canvas{border-color:var(--cream)}.th.cur{color:var(--cream)}
 .layer{position:absolute;left:0;top:0;pointer-events:none;image-rendering:pixelated}
 .l-pulse{animation:pulse 1.2s steps(8) infinite}
 .l-float{animation:float 2.4s steps(10) infinite}
@@ -60,22 +71,45 @@ input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--line);
 @keyframes sway{0%,100%{transform:translateX(calc(var(--k,4)*-2px))}50%{transform:translateX(calc(var(--k,4)*2px))}}
 @keyframes hue{to{filter:hue-rotate(360deg)}}
 @keyframes blink{50%{opacity:.1}}
+@media (max-width:1000px){#app{grid-template-columns:208px minmax(0,1fr) 224px}}
 @media (max-width:860px){
-  body{grid-template-columns:1fr;overflow:auto;height:auto;min-height:100%}
-  #mid{order:-1;height:80vh}
+  body{overflow:auto;height:auto;min-height:100%}
+  #app{display:flex;flex-direction:column;flex:none}
+  #mid{order:-1;height:80vh;flex:none}
   .panel{overflow:visible;border:0;border-top:1px solid var(--line)}
   #stage{padding:8px}#anim{margin:0 8px 8px}
-  h1{display:none}
   .grid{grid-template-columns:repeat(3,1fr)}
   #colors{grid-template-columns:repeat(10,1fr)}
 }
+@media (prefers-reduced-motion:reduce){button,.ly{transition:none}}
 </style>
 </head>
 <body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#"><img class="brand-icon" alt="" hidden><span class="brand-name">VelinPaint</span></a>
+    <div class="nav-end"><nav class="pills" id="site-links" aria-label="Sitio" hidden></nav></div>
+  </div>
+</header>
+<script>
+(function(){
+  var C=siteMerge(SITE_DEFAULTS,window.SITE||{});
+  document.querySelector('.brand-name').textContent=C.brand||'VelinPaint';
+  if(C.meta.title)document.title=C.meta.title;
+  if(C.brandIcon){var bi=document.querySelector('.brand-icon');bi.src=C.brandIcon;bi.hidden=false}
+  var nav=document.getElementById('site-links');
+  (C.footer||[]).forEach(function(f){
+    if(!f.url||/^\s*(javascript|data|vbscript):/i.test(f.url))return;
+    var a=document.createElement('a');a.className='pill';a.textContent=f.label;a.href=f.url;nav.appendChild(a);
+  });
+  nav.hidden=!nav.children.length;
+})();
+</script>
+<div id="app">
 <aside id="left" class="panel">
-  <h1>VelinPaint</h1>
+  <h1 class="sr">VelinPaint</h1>
 
-  <h2>Colores</h2>
+  <h2 style="margin-top:14px">Colores</h2>
   <div id="colors"></div>
   <input type="color" id="custom" value="#c7793a">
 
@@ -110,7 +144,7 @@ input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--line);
 </main>
 
 <aside id="right" class="panel">
-  <h2 style="margin-top:0">Capas</h2>
+  <h2 style="margin-top:14px">Capas</h2>
   <div id="layers"></div>
   <div class="grid" style="grid-template-columns:repeat(4,1fr)">
     <button id="ladd" title="Nueva capa">Nueva</button>
@@ -131,11 +165,12 @@ input[type=color]{width:100%;height:28px;padding:0;border:1px solid var(--line);
   <div class="grid">
     <button id="undo">Deshacer</button>
     <button id="clear">Limpiar capa</button>
-    <button id="save">Guardar PNG</button>
-    <button id="gif">Exportar GIF</button>
+    <button id="save" class="pri">Guardar PNG</button>
+    <button id="gif" class="pri">Exportar GIF</button>
     <button id="sound" class="on" style="grid-column:1/-1">Sonido: sí</button>
   </div>
 </aside>
+</div>
 
 <script>
 const $=s=>document.querySelector(s),wrap=$('#wrap');

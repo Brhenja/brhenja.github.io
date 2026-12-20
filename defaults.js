@@ -1,19 +1,25 @@
-/* Valores por defecto de la configuración. Lo que no esté en config.js se toma de acá. */
+/* Valores por defecto de la configuración y utilidades compartidas por las tres páginas.
+   Lo que no esté en config.js se toma de acá. */
 (function (root) {
+  var FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap";
   var DEFAULTS = {
+    mode: "",            // "" = página con el motor completo; "app" = HTML propio que solo usa el tema (VelinPaint)
     meta: { lang: "es", title: "", description: "", url: "", image: "", icon: "icon.png", ogTitle: "", twitterCard: "summary" },
     brand: "",
+    brandIcon: "",       // imagen chica junto al nombre en la barra superior (vacío = sin imagen)
     theme: {
-      bgDark: "#2a1a0d", bgMid: "#4a2f17", bgLight: "#6b4521",
+      bgDark: "#1d1109", bgMid: "#3a2412", bgLight: "#6b4521",
       tan: "#c4955f", cream: "#f1e2c4", dim: "#d3bd98",
       deep: "#140a03", shade: "#1e1208", bootBg: "#1d1109",
-      btnTop: "#8a5a2b", btnBottom: "#5e3a1a", btnHoverTop: "#a06b35", btnHoverBottom: "#6e4521",
-      fontsUrl: "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=MedievalSharp&display=swap",
-      displayFont: "Cinzel", bodyFont: "MedievalSharp", baseSize: 17
+      btnTop: "#8f5d2d", btnBottom: "#5f3a1b", btnHoverTop: "#9a6630", btnHoverBottom: "#6b4322",
+      btnBorder: "#e0b27a", btnText: "#fff6e4",
+      fontsUrl: FONTS,
+      titleFont: "MedievalSharp", displayFont: "Cinzel", bodyFont: "Space Grotesk", baseSize: 16,
+      radius: 14, glassBlur: 10, glassAlpha: 0.6, borderAlpha: 0.27
     },
     fx: {
       boot: { enabled: true, ms: 1000 },
-      dust: { enabled: true, max: 60, color: "245,196,120" },
+      dust: { enabled: true, max: 40, color: "245,196,120" },
       artGold: "36,58%,64%"
     },
     audio: { music: "", click: "", musicVolume: 0.28, clickVolume: 0.5, toggles: true },
@@ -43,7 +49,37 @@
     return r;
   }
 
+  function hexRgb(h) {
+    h = String(h || "").replace("#", ""); if (h.length === 3) h = h.replace(/./g, "$&$&");
+    var n = parseInt(h, 16);
+    return (h.length !== 6 || isNaN(n)) ? "0 0 0" : (n >> 16 & 255) + " " + (n >> 8 & 255) + " " + (n & 255);
+  }
+  function num(v, d) { v = parseFloat(v); return isNaN(v) ? d : v; }
+
+  /* Vuelca el tema (config.theme) a variables CSS de :root y carga las fuentes. Lo usan el motor y VelinPaint. */
+  function applyTheme(T) {
+    var D = DEFAULTS.theme; T = merge(D, T || {});
+    var r = document.documentElement.style, v = {
+      "--bg-dark": T.bgDark, "--bg-mid": T.bgMid, "--bg-light": T.bgLight, "--tan": T.tan, "--cream": T.cream, "--dim": T.dim,
+      "--boot-bg": T.bootBg, "--btn-top": T.btnTop, "--btn-bottom": T.btnBottom, "--btn-hot-top": T.btnHoverTop, "--btn-hot-bottom": T.btnHoverBottom,
+      "--btn-border": T.btnBorder, "--btn-text": T.btnText,
+      "--tan-rgb": hexRgb(T.tan), "--cream-rgb": hexRgb(T.cream), "--deep-rgb": hexRgb(T.deep), "--shade-rgb": hexRgb(T.shade),
+      "--title": '"' + T.titleFont + '", Georgia, serif',
+      "--display": '"' + T.displayFont + '", Georgia, serif',
+      "--body": '"' + T.bodyFont + '", "Segoe UI", system-ui, sans-serif',
+      "--base-size": num(T.baseSize, 16) + "px",
+      "--radius": num(T.radius, 14) + "px", "--blur": num(T.glassBlur, 10) + "px",
+      "--glass-a": num(T.glassAlpha, 0.6), "--line-a": num(T.borderAlpha, 0.27)
+    };
+    for (var k in v) r.setProperty(k, v[k]);
+    if (T.fontsUrl && !document.querySelector('link[href="' + String(T.fontsUrl).replace(/"/g, "") + '"]')) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = T.fontsUrl; document.head.appendChild(l);
+    }
+  }
+
   root.SITE_DEFAULTS = DEFAULTS;
   root.siteMerge = merge;
+  root.siteApplyTheme = applyTheme;
+  root.siteHexRgb = hexRgb;
   if (typeof module !== "undefined" && module.exports) module.exports = { DEFAULTS: DEFAULTS, merge: merge };
 })(typeof window !== "undefined" ? window : globalThis);

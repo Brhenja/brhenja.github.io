@@ -12,8 +12,8 @@ window.SITE = {
   },
   "brand": "Velin",
   "theme": {
-    "bgDark": "#2a1a0d",
-    "bgMid": "#4a2f17",
+    "bgDark": "#1d1109",
+    "bgMid": "#3a2412",
     "bgLight": "#6b4521",
     "tan": "#c4955f",
     "cream": "#f1e2c4",
@@ -21,14 +21,21 @@ window.SITE = {
     "deep": "#140a03",
     "shade": "#1e1208",
     "bootBg": "#1d1109",
-    "btnTop": "#8a5a2b",
-    "btnBottom": "#5e3a1a",
-    "btnHoverTop": "#a06b35",
-    "btnHoverBottom": "#6e4521",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=MedievalSharp&display=swap",
+    "btnTop": "#8f5d2d",
+    "btnBottom": "#5f3a1b",
+    "btnHoverTop": "#9a6630",
+    "btnHoverBottom": "#6b4322",
+    "btnBorder": "#e0b27a",
+    "btnText": "#fff6e4",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap",
+    "titleFont": "MedievalSharp",
     "displayFont": "Cinzel",
-    "bodyFont": "MedievalSharp",
-    "baseSize": 17
+    "bodyFont": "Space Grotesk",
+    "baseSize": 16,
+    "radius": 14,
+    "glassBlur": 10,
+    "glassAlpha": 0.6,
+    "borderAlpha": 0.27
   },
   "fx": {
     "boot": {
@@ -37,7 +44,7 @@ window.SITE = {
     },
     "dust": {
       "enabled": true,
-      "max": 60,
+      "max": 40,
       "color": "245,196,120"
     },
     "artGold": "36,58%,64%"
@@ -101,34 +108,83 @@ window.SITE = {
       "blocks": [
         {
           "type": "hero",
-          "icon": "icon.png",
-          "title": "Velin",
-          "subtitle": "By Brhenja"
+          "eyebrow": "Launcher de Minecraft Java para Windows",
+          "title": "Un launcher liviano",
+          "accent": "para Minecraft",
+          "lead": "Cada instancia tiene su carpeta, Java se descarga solo y los mods se instalan desde Modrinth y CurseForge sin salir de la ventana. Funciona con cuentas premium.",
+          "buttons": [
+            {
+              "label": "Descargar para Windows",
+              "url": "https://github.com/Brhenja/Velin/releases/download/v1.0.0/VelinSetup-1.0.0.exe",
+              "dl": "exe"
+            },
+            {
+              "label": "Ver funciones",
+              "url": "#funciones",
+              "ghost": true
+            }
+          ],
+          "note": "Última versión **{ver}** · {date}",
+          "icon": "icon.png"
         },
         {
-          "type": "p",
-          "text": "Un launcher de Minecraft Java para Windows con soporte para cuentas de Minecraft premium: liviano, con muy bajo consumo de recursos y muchas funciones útiles."
-        },
-        {
-          "type": "p",
-          "text": "Cada instancia tiene su propia carpeta, Java se descarga solo, funciona con Fabric, Forge, Quilt y NeoForge, y podés buscar mods, modpacks, resource packs y shaders de Modrinth y CurseForge sin salir del launcher."
-        },
-        {
-          "type": "h2",
-          "text": "Liviano de verdad"
-        },
-        {
-          "type": "p",
-          "text": "Abiertos los tres a la vez, Velin usa **0,2 % de CPU y 1,1 MB de memoria**, frente a 0,5 % y 5,4 MB de Prism Launcher y 75,4 % y 128,5 MB de Battly Launcher. [Más detalles](#rendimiento)"
-        },
-        {
-          "type": "img",
+          "type": "showcase",
+          "eyebrow": "Rendimiento",
+          "title": "Velin contra Prism y Battly",
+          "text": "Los tres abiertos a la vez, medidos en el Administrador de tareas de Windows.",
           "src": "assets/launchers_comparacion.png",
           "alt": "Administrador de tareas de Windows: Velin usa 0,2% de CPU y 1,1 MB de memoria; Prism Launcher 0,5% y 5,4 MB; Battly Launcher 75,4% y 128,5 MB",
-          "caption": "Administrador de tareas de Windows con los tres launchers abiertos."
+          "stats": [
+            {
+              "label": "CPU en reposo",
+              "value": "0,2 %",
+              "note": "Prism 0,5 % · Battly 75,4 %",
+              "hot": true
+            },
+            {
+              "label": "Memoria",
+              "value": "1,1 MB",
+              "note": "Prism 5,4 MB · Battly 128,5 MB"
+            }
+          ],
+          "url": "#rendimiento",
+          "label": "Ver la medición"
         },
         {
           "type": "h2",
+          "eyebrow": "Qué incluye",
+          "text": "Lo que hace Velin"
+        },
+        {
+          "type": "cards",
+          "columns": 3,
+          "items": [
+            {
+              "eyebrow": "Instancias",
+              "title": "Una carpeta por instancia",
+              "text": "Cada una con su versión, loader, Java y configuración. Exportá e importá .zip, .mrpack y CurseForge.",
+              "url": "#funciones",
+              "label": "Ver funciones"
+            },
+            {
+              "eyebrow": "Java",
+              "title": "Java automático",
+              "text": "Descarga Java Temurin según la versión de Minecraft y detecta los que ya tenés instalados.",
+              "url": "#funciones",
+              "label": "Ver funciones"
+            },
+            {
+              "eyebrow": "Contenido",
+              "title": "Mods sin salir",
+              "text": "Mods, modpacks, resource packs y shaders de Modrinth y CurseForge, con sus dependencias.",
+              "url": "#funciones",
+              "label": "Ver funciones"
+            }
+          ]
+        },
+        {
+          "type": "h2",
+          "eyebrow": "Windows 10 u 11 de 64 bits",
           "text": "Descargas"
         },
         {
@@ -142,19 +198,15 @@ window.SITE = {
             {
               "label": "Versión portable (.zip)",
               "url": "https://github.com/Brhenja/Velin/releases/download/v1.0.0/Velin-1.0.0-portable-win-x64.zip",
-              "dl": "zip"
+              "dl": "zip",
+              "ghost": true
             }
           ]
         },
         {
           "type": "p",
-          "style": "ver",
-          "text": "Última versión: **{ver}** · {date}"
-        },
-        {
-          "type": "p",
           "style": "note",
-          "text": "Para Windows 10 u 11 de 64 bits. El instalador no está firmado, así que Windows puede mostrar un aviso: elegí «Más información» y después «Ejecutar de todas formas»."
+          "text": "El instalador no está firmado, así que Windows puede mostrar un aviso: elegí «Más información» y después «Ejecutar de todas formas»."
         },
         {
           "type": "p",
@@ -171,6 +223,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Qué trae",
           "text": "Funciones"
         },
         {
@@ -221,7 +274,7 @@ window.SITE = {
               "items": [
                 "Ventana propia sin bordes de Windows",
                 "Temas personalizables en .json (Medieval, Flash, Black & White)",
-                "Español, ingles y varios mas.",
+                "Español, inglés y varios más.",
                 "Sonido de click y pantalla de inicio opcional",
                 "Proxy opcional"
               ]
@@ -238,17 +291,33 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Medición real",
           "text": "Rendimiento"
         },
         {
           "type": "p",
-          "text": "Velin está pensado para gastar lo mínimo mientras no estás jugando. Esta es una medición real en el Administrador de tareas de Windows con Velin, Prism Launcher y Battly Launcher abiertos al mismo tiempo."
+          "text": "Velin gasta lo mínimo mientras no estás jugando. Esta es una medición en el Administrador de tareas de Windows con Velin, Prism Launcher y Battly Launcher abiertos al mismo tiempo."
         },
         {
-          "type": "img",
+          "type": "showcase",
+          "eyebrow": "Administrador de tareas",
+          "title": "Los tres launchers abiertos",
           "src": "assets/launchers_comparacion.png",
           "alt": "Administrador de tareas de Windows: Velin usa 0,2% de CPU y 1,1 MB de memoria; Prism Launcher 0,5% y 5,4 MB; Battly Launcher 75,4% y 128,5 MB",
-          "caption": "Administrador de tareas de Windows con los tres launchers abiertos."
+          "caption": "Los valores varían según el equipo y el momento de la medición.",
+          "stats": [
+            {
+              "label": "CPU en reposo",
+              "value": "0,2 %",
+              "note": "Prism 0,5 % · Battly 75,4 %",
+              "hot": true
+            },
+            {
+              "label": "Memoria",
+              "value": "1,1 MB",
+              "note": "Prism 5,4 MB · Battly 128,5 MB"
+            }
+          ]
         },
         {
           "type": "features",
@@ -278,11 +347,6 @@ window.SITE = {
               ]
             }
           ]
-        },
-        {
-          "type": "p",
-          "style": "note",
-          "text": "Los valores varían según el equipo y el momento de la medición."
         }
       ]
     },
@@ -416,6 +480,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Dudas comunes",
           "text": "Preguntas frecuentes"
         },
         {
@@ -448,6 +513,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Versiones",
           "text": "Novedades"
         },
         {
@@ -463,6 +529,7 @@ window.SITE = {
       "blocks": [
         {
           "type": "h1",
+          "eyebrow": "Contacto",
           "text": "Dudas y errores"
         },
         {
@@ -489,5 +556,6 @@ window.SITE = {
         }
       ]
     }
-  ]
+  ],
+  "brandIcon": "icon.png"
 };
