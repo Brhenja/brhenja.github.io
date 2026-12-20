@@ -56,10 +56,11 @@
   }
 
   /* ---------- Bloques de las páginas de texto ---------- */
-  function newTab(l) { return !l.dl && !l.same && !/^(#|mailto:)/i.test(String(l.url || "#")); }
+  function newTab(l) { return !!l.blank && !l.dl && !/^(#|mailto:)/i.test(String(l.url || "#")); }
+  function isImg(u) { return /\.(png|jpe?g|gif|webp|avif)([?#].*)?$/i.test(String(u || "")); }
   function linkAttrs(l) {
     var u = l.url || "#";
-    return 'href="' + esc(safeUrl(u)) + '"' + (l.dl ? ' data-dl="' + esc(l.dl) + '"' : "") + (newTab(l) ? ' target="_blank" rel="noopener"' : "");
+    return 'href="' + esc(safeUrl(u)) + '"' + (l.dl ? ' data-dl="' + esc(l.dl) + '"' : "") + (newTab(l) ? ' target="_blank" rel="noopener"' : isImg(u) && !l.dl ? " data-zoom" : "");
   }
   function btnClass(l) { return "btn" + (l.small ? "" : " big") + (l.ghost ? " o" : ""); }
   function btnRow(items) { return '<div class="btns">' + (items || []).map(function (l) { return '<a class="' + btnClass(l) + '" ' + linkAttrs(l) + ">" + esc(l.label) + "</a>"; }).join("") + "</div>"; }
@@ -98,7 +99,7 @@
     /* Imagen en una tarjeta de vidrio con cifras grandes al lado */
     showcase: function (b) {
       var im = b.src ? '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || b.caption || "") + '" loading="lazy">' : "";
-      if (im && b.link !== false) im = '<a href="' + esc(safeUrl(b.src)) + '" target="_blank" rel="noopener">' + im + "</a>";
+      if (im && b.link !== false) im = '<a href="' + esc(safeUrl(b.src)) + '" data-zoom>' + im + "</a>";
       return '<div class="showcase"><figure class="main glass" style="margin:0">' + eyebrow(b.eyebrow, "eyebrow") + (b.title ? "<h3" + F("title") + ">" + esc(b.title) + "</h3>" : "") + (b.text ? "<p" + F("text") + ">" + inline(b.text) + "</p>" : "") + im +
         (b.caption ? "<figcaption" + F("caption") + ">" + inline(b.caption) + "</figcaption>" : "") + (b.url && b.label ? '<a class="more" href="' + esc(safeUrl(b.url)) + '">' + esc(b.label) + " →</a>" : "") + "</figure>" +
         ((b.stats || []).length ? '<div class="stats">' + statItems(b.stats, "stats") + "</div>" : "") + "</div>";
@@ -113,7 +114,7 @@
     },
     rows: function (b) {
       return '<div class="rows">' + (b.rows || []).map(function (r, n) {
-        var k = '<span class="k"' + F("rows." + n + ".label") + ">" + esc(r.label) + "</span>", ext = isHttp(r.url) ? ' target="_blank" rel="noopener"' : "";
+        var k = '<span class="k"' + F("rows." + n + ".label") + ">" + esc(r.label) + "</span>", ext = "";
         if (r.whole && r.url) return '<a class="row glass" href="' + esc(safeUrl(r.url)) + '"' + ext + ">" + k + '<span class="v"' + F("rows." + n + ".value") + ">" + esc(r.value) + '</span><span class="go">↗</span></a>';
         var v = r.url ? '<a class="v" href="' + esc(safeUrl(r.url)) + '"' + ext + F("rows." + n + ".value") + ">" + esc(r.value) + "</a>" : '<span class="v"' + F("rows." + n + ".value") + ">" + esc(r.value) + "</span>";
         return '<div class="row glass">' + k + v + (r.copy ? '<button class="copy" type="button" data-copy="' + esc(r.copy) + '">' + esc(UI.copy) + "</button>" : "") + "</div>";
@@ -123,7 +124,7 @@
     img: function (b) {
       if (!b.src) return "";
       var im = '<img src="' + esc(b.src) + '" alt="' + esc(b.alt || b.caption || "") + '" loading="lazy">';
-      return '<figure class="fig">' + (b.link === false ? im : '<a href="' + esc(safeUrl(b.src)) + '" target="_blank" rel="noopener">' + im + "</a>") + (b.caption ? "<figcaption>" + inline(b.caption) + "</figcaption>" : "") + "</figure>";
+      return '<figure class="fig">' + (b.link === false ? im : '<a href="' + esc(safeUrl(b.src)) + '" data-zoom>' + im + "</a>") + (b.caption ? "<figcaption>" + inline(b.caption) + "</figcaption>" : "") + "</figure>";
     },
     html: function (b) { return b.html || ""; }
   };
@@ -143,6 +144,7 @@
     $(".brand-name").textContent = C.brand;
     var bi = $(".brand-icon"); if (C.brandIcon) { bi.src = C.brandIcon; bi.hidden = false; } else bi.hidden = true;
     $("#boot-name") && ($("#boot-name").textContent = C.brand);
+    $("#prev").hidden = $("#next").hidden = !UI.keyNav;
     $("#prev").textContent = UI.keyPrev; $("#prev").setAttribute("aria-label", UI.prevLabel); $("#prev").title = UI.prevLabel;
     $("#next").textContent = UI.keyNext; $("#next").setAttribute("aria-label", UI.nextLabel); $("#next").title = UI.nextLabel;
     pills.setAttribute("aria-label", UI.tabsLabel);
@@ -150,6 +152,13 @@
     $(".toggles").setAttribute("aria-label", UI.soundGroup);
     $("#tog-music .lbl").textContent = UI.music; $("#tog-music").title = UI.musicTitle; $("#tog-music").setAttribute("aria-label", UI.musicTitle);
     $("#tog-sfx .lbl").textContent = UI.sfx; $("#tog-sfx").title = UI.sfxTitle; $("#tog-sfx").setAttribute("aria-label", UI.sfxTitle);
+    var cta = C.cta || {}, ca = $("#cta"), ll = C.langLink || {}, la = $("#lang");
+    if (ca) {
+      ca.hidden = !(cta.label && cta.url); ca.textContent = cta.label || ""; ca.href = safeUrl(cta.url || "#");
+      if (cta.dl) ca.setAttribute("data-dl", cta.dl); else ca.removeAttribute("data-dl");
+      if (cta.blank && !cta.dl) { ca.target = "_blank"; ca.rel = "noopener"; } else { ca.removeAttribute("target"); ca.removeAttribute("rel"); }
+    }
+    if (la) { la.hidden = !(ll.label && ll.url); la.textContent = ll.label || ""; la.href = safeUrl(ll.url || "#"); la.title = ll.title || ""; if (ll.title) la.setAttribute("aria-label", ll.title); }
     if (!(C.audio.music || C.audio.click) || !C.audio.toggles) $(".toggles").hidden = true;
     else { $(".toggles").hidden = false; $("#tog-music").hidden = !C.audio.music; $("#tog-sfx").hidden = !C.audio.click; }
   }
@@ -159,7 +168,7 @@
   function renderFooter() {
     var links = curSec ? [{ label: curSec.backLabel || ("← " + C.brand), url: "#" }] : (C.footer || []);
     $(".bar-left").innerHTML = links.map(function (f) {
-      return f.url ? '<a class="url" href="' + esc(safeUrl(f.url)) + '"' + (isHttp(f.url) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(f.label) + "</a>" : '<span class="url">' + esc(f.label) + "</span>";
+      return f.url ? '<a class="url" href="' + esc(safeUrl(f.url)) + '"' + ">" + esc(f.label) + "</a>" : '<span class="url">' + esc(f.label) + "</span>";
     }).join(" ");
   }
 
@@ -227,7 +236,7 @@
     (cat.items || []).forEach(function (it, i) {
       var A = it.art || {}, links = it.links || [], el = document.createElement(links.length ? "a" : "div");
       el.className = "box" + (cat.wide ? " wide" : ""); el.tabIndex = 0; el.dataset.i = i;
-      if (links.length) { el.href = safeUrl(links[0].url); if (newTab(links[0])) { el.target = "_blank"; el.rel = "noopener"; } }
+      if (links.length) { el.href = safeUrl(links[0].url); if (newTab(links[0])) { el.target = "_blank"; el.rel = "noopener"; } else if (isImg(links[0].url) && !links[0].dl) el.setAttribute("data-zoom", ""); }
       el.setAttribute("aria-label", it.name || "");
       el.innerHTML = '<div class="thumb"><div class="art">' + art(A.a == null ? 28 : A.a, A.b == null ? 20 : A.b, A.motif, A.seed) + '</div><div class="glyph">' + esc(it.glyph) + '</div></div>' +
         '<div class="txt"><div class="title">' + esc(it.name) + '</div><div class="mob"><span class="mk"></span><span class="md">' + esc(it.desc) + "</span></div></div>";
@@ -302,6 +311,7 @@
     if (c._tab.scrollIntoView) c._tab.scrollIntoView({ block: "nearest", inline: "center" });
     try { history.replaceState(null, "", "#" + (sec ? sec.id + "/" : "") + c.id); } catch (e) {}
     if (EDIT) post({ t: "tab", path: c._path });
+    else if (window.siteCount) window.siteCount(location.pathname + "#" + c._path);
   }
   /* Paso con Q/E: en el menú principal se saltean las secciones */
   function step(d) {
@@ -317,8 +327,8 @@
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     var k = e.key, tag = e.target && e.target.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SUMMARY" || (e.target && e.target.isContentEditable)) return;
-    if (k.toLowerCase() === kPrev) { step(-1); sfx(); return; }
-    if (k.toLowerCase() === kNext) { step(1); sfx(); return; }
+    if (UI.keyNav && k.toLowerCase() === kPrev) { step(-1); sfx(); return; }
+    if (UI.keyNav && k.toLowerCase() === kNext) { step(1); sfx(); return; }
     if (k === "Escape") { show(curSec, 0); var f0 = cur(); if (f0 && isGrid(f0)) select(f0, 0, true); sfx(); return; }
     var cat = cur(), list = boxes(); if (!list.length) return;
     var cur_ = cat._sel, n = colsOf(list), next = null;
@@ -341,6 +351,25 @@
     function done(ok) { btn.textContent = ok ? UI.copied : UI.selectIt; setTimeout(function () { btn.textContent = UI.copy; }, 1600); }
     function sel() { var v = btn.parentNode.querySelector(".v"), r = document.createRange(); r.selectNodeContents(v); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(false); }
     try { navigator.clipboard.writeText(btn.dataset.copy).then(function () { done(true); }, sel); } catch (err) { sel(); }
+  });
+
+  /* ---------- Visor de imágenes ---------- */
+  function openZoom(src, alt) {
+    var prev = document.activeElement, o = document.createElement("div");
+    o.className = "lb"; o.setAttribute("role", "dialog"); o.setAttribute("aria-modal", "true"); o.setAttribute("aria-label", alt || "");
+    var x = document.createElement("button"); x.type = "button"; x.className = "lb-x"; x.textContent = "✕"; x.setAttribute("aria-label", UI.close || "Cerrar");
+    var im = new Image(); im.alt = alt || ""; im.src = src;
+    o.append(x, im); document.body.appendChild(o); x.focus();
+    function close() { o.remove(); document.removeEventListener("keydown", key, true); if (prev && prev.focus) prev.focus(); }
+    function key(e) { if (e.key === "Escape" || e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); close(); } }
+    o.addEventListener("click", close); document.addEventListener("keydown", key, true);
+  }
+  document.addEventListener("click", function (e) {
+    if (EDIT || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    var a = e.target.closest && e.target.closest("a[data-zoom]"); if (!a) return;
+    e.preventDefault();
+    var im = a.querySelector("img");
+    openZoom(a.href, a.getAttribute("aria-label") || (im && im.alt) || a.textContent.trim());
   });
 
   /* ---------- Última versión (GitHub Releases) ---------- */
@@ -394,6 +423,7 @@
     var p = h.split("/"), rd = C.redirects || {};
     if (p[0] && rd[p[0]] != null) location.replace(rd[p[0]] + (p[1] ? "#" + p.slice(1).join("/") : ""));
   })();
+  if (window.siteAnalytics && !EDIT) window.siteAnalytics(C.analytics);
   var r0 = fromHash(); show(r0 ? r0.sec : null, r0 ? r0.i : 0);
   window.addEventListener("hashchange", function () {
     var r = fromHash();
@@ -532,9 +562,9 @@
   }
 
   /* ---------- Brasas de fondo ---------- */
-  var cv = $("#dust"), ctx = cv.getContext("2d"), W, H, parts = [], raf;
+  var cv = $("#dust"), ctx = cv && cv.getContext("2d"), W, H, parts = [], raf;
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches || matchMedia("(max-width: 700px)").matches;
-  if (!C.fx.dust.enabled) { cv.remove(); return; }
+  if (!cv || !C.fx.dust.enabled) { if (cv) cv.remove(); return; }
   function size() { var dpr = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
   function seedP() { parts = []; var n = Math.round(Math.min(C.fx.dust.max, W * H / 20000)); for (var i = 0; i < n; i++) parts.push({ x: Math.random() * W, y: Math.random() * H, r: .6 + Math.random() * 1.6, v: .1 + Math.random() * .25, a: .12 + Math.random() * .4, p: Math.random() * 6 }); }
   function draw(t) {

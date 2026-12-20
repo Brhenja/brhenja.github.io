@@ -27,8 +27,8 @@ window.SITE = {
     "btnHoverBottom": "#6b4322",
     "btnBorder": "#e0b27a",
     "btnText": "#fff6e4",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap",
-    "titleFont": "MedievalSharp",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+    "titleFont": "Cinzel",
     "displayFont": "Cinzel",
     "bodyFont": "Space Grotesk",
     "baseSize": 16,
@@ -39,11 +39,11 @@ window.SITE = {
   },
   "fx": {
     "boot": {
-      "enabled": true,
+      "enabled": false,
       "ms": 1000
     },
     "dust": {
-      "enabled": true,
+      "enabled": false,
       "max": 40,
       "color": "245,196,120"
     },
@@ -51,7 +51,7 @@ window.SITE = {
   },
   "audio": {
     "music": "",
-    "click": "audio/click.wav",
+    "click": "",
     "musicVolume": 0.28,
     "clickVolume": 0.5,
     "toggles": true
@@ -95,7 +95,9 @@ window.SITE = {
     "review": "velin/galeria",
     "funciones": "velin/funciones",
     "preguntas": "velin/preguntas",
-    "galeria": "velin/galeria"
+    "galeria": "velin/galeria",
+    "paint": "extras",
+    "velinpaint": "extras"
   },
   "news": [
     {
@@ -230,31 +232,6 @@ window.SITE = {
             "motif": "checker",
             "seed": 37
           }
-        },
-        {
-          "name": "VelinPaint",
-          "glyph": "VP",
-          "kind": "Editor de dibujo",
-          "year": "En el navegador",
-          "desc": "Editor de dibujo pixelado para el navegador: pinceles, capas, animación por cuadros y exportación a PNG y GIF.",
-          "tags": [
-            "Pixel art",
-            "Animación",
-            "GIF"
-          ],
-          "links": [
-            {
-              "label": "Abrir",
-              "url": "VelinPaint/",
-              "same": true
-            }
-          ],
-          "art": {
-            "a": 200,
-            "b": 260,
-            "motif": "checker",
-            "seed": 77
-          }
         }
       ],
       "head": [
@@ -262,7 +239,7 @@ window.SITE = {
           "type": "hero",
           "eyebrow": "Portfolio",
           "title": "Brhenja",
-          "lead": "Proyectos de Minecraft y optimización: un launcher, una página para dibujar y algunos videos.",
+          "lead": "Proyectos de Minecraft y optimización: un launcher y algunos videos.",
           "buttons": [
             {
               "label": "Ver Velin",
@@ -330,6 +307,49 @@ window.SITE = {
         },
         {
           "type": "news"
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "label": "Extras",
+      "type": "grid",
+      "head": [
+        {
+          "type": "h2",
+          "eyebrow": "Extras",
+          "text": "Cosas chicas, hechas por diversión"
+        },
+        {
+          "type": "p",
+          "text": "No son proyectos principales, pero andan y son gratis."
+        }
+      ],
+      "items": [
+        {
+          "name": "VelinPaint",
+          "glyph": "VP",
+          "kind": "Editor de dibujo",
+          "year": "En el navegador",
+          "desc": "Editor de dibujo pixelado para el navegador: pinceles, capas, animación por cuadros y exportación a PNG y GIF.",
+          "tags": [
+            "Pixel art",
+            "Animación",
+            "GIF"
+          ],
+          "links": [
+            {
+              "label": "Abrir",
+              "url": "VelinPaint/",
+              "same": true
+            }
+          ],
+          "art": {
+            "a": 200,
+            "b": 260,
+            "motif": "checker",
+            "seed": 77
+          }
         }
       ]
     },
@@ -417,5 +437,8 @@ window.SITE = {
       ]
     }
   ],
-  "brandIcon": ""
+  "brandIcon": "",
+  "analytics": {
+    "goatcounter": "brhenja"
+  }
 };

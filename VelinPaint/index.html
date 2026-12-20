@@ -8,12 +8,15 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="VelinPaint">
 <meta property="og:url" content="https://brhenja.github.io/VelinPaint/">
+<meta property="og:description" content="Editor de dibujo pixelado en el navegador: pinceles, capas, animación por cuadros y exportación a PNG y GIF.">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#1d1109">
+<link rel="canonical" href="https://brhenja.github.io/VelinPaint/">
 <link rel="stylesheet" href="base.css">
 <script src="defaults.js"></script>
 <script src="config.js"></script>
-<script>siteApplyTheme((window.SITE||{}).theme)</script>
+<script>siteApplyTheme((window.SITE||{}).theme);siteAnalytics((window.SITE||{}).analytics);siteCount(location.pathname)</script>
 <style>
-@font-face{font-family:'MedievalSharp';src:url('MedievalSharp.ttf') format('truetype');font-display:swap}
 /* Los colores, fuentes, botones y la barra superior vienen de base.css (tema en config.js). Acá solo el layout de la app. */
 html,body{height:100%}
 .nav-in{max-width:none}
@@ -75,9 +78,12 @@ input[type=color]{width:100%;height:30px;padding:0;border:1px solid var(--line);
 @media (max-width:860px){
   body{overflow:auto;height:auto;min-height:100%}
   #app{display:flex;flex-direction:column;flex:none}
-  #mid{order:-1;height:80vh;flex:none}
+  /* celular: el lienzo queda fijo arriba y las herramientas se recorren debajo */
+  #mid{display:contents}
+  #stage{order:0;position:sticky;top:0;z-index:20;flex:none;height:46vh;background:rgb(var(--deep-rgb)/.97);border-bottom:1px solid var(--line)}
+  #left{order:1}#anim{order:2}#right{order:3}
   .panel{overflow:visible;border:0;border-top:1px solid var(--line)}
-  #stage{padding:8px}#anim{margin:0 8px 8px}
+  #stage{padding:8px}#anim{margin:8px}
   .grid{grid-template-columns:repeat(3,1fr)}
   #colors{grid-template-columns:repeat(10,1fr)}
 }

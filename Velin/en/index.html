@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velin — Minecraft launcher by Brhenja</title>
+<meta name="description" content="Velin is a lightweight Minecraft launcher to manage instances, mods, worlds and more.">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Velin — Minecraft launcher">
+<meta property="og:description" content="Velin is a lightweight Minecraft launcher to manage instances, mods, worlds and more.">
+<meta property="og:url" content="https://brhenja.github.io/Velin/en/">
+<meta property="og:image" content="https://brhenja.github.io/Velin/icon.png">
+<meta property="og:site_name" content="Velin">
+<meta property="og:locale" content="en">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Velin — Minecraft launcher">
+<meta name="twitter:description" content="Velin is a lightweight Minecraft launcher to manage instances, mods, worlds and more.">
+<meta name="twitter:image" content="https://brhenja.github.io/Velin/icon.png">
+<meta name="theme-color" content="#1d1109">
+<link rel="canonical" href="https://brhenja.github.io/Velin/en/">
+<link rel="alternate" hreflang="es" href="https://brhenja.github.io/Velin/">
+<link rel="alternate" hreflang="en" href="https://brhenja.github.io/Velin/en/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="base.css?v=1797761470596">
+<link rel="stylesheet" href="style.css?v=1797761470596">
+<style>html{background:#1d1109}</style>
+</head>
+<body>
+<!-- Archivo generado por Velin Admin. Se regenera al guardar: los cambios hechos a mano se pierden. Editá config.js. -->
+<div id="app">
+  <header class="nav">
+    <div class="nav-in">
+      <a class="brand" href="#"><img class="brand-icon" alt="" hidden><span class="brand-name"></span></a>
+      <div class="center">
+        <button class="keycap" id="prev" type="button"></button>
+        <div class="pills" id="pills" role="tablist"></div>
+        <button class="keycap" id="next" type="button"></button>
+      </div>
+      <div class="nav-end"><a class="lang-link" id="lang" hidden></a><a class="btn" id="cta" hidden></a><div class="toggles" role="group">
+        <button class="tog" id="tog-music" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg><span class="lbl"></span>
+        </button>
+        <button class="tog" id="tog-sfx" type="button" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9c1.6 1.6 1.6 4.4 0 6"/><path class="slash" d="M3 3l18 18"/></svg><span class="lbl"></span>
+        </button>
+      </div></div>
+    </div>
+  </header>
+  <main class="stage" id="stage"></main>
+  <section class="spot" id="spot" aria-live="polite">
+    <div class="info"><div class="meta" id="spot-meta"></div><h2 id="spot-title"></h2><p id="spot-desc"></p></div>
+    <div class="side"><div class="chips" id="spot-chips"></div><div class="actions" id="spot-actions"></div></div>
+  </section>
+  <footer class="bar"><span class="bar-left"></span><button class="copy" id="totop" type="button"></button></footer>
+</div>
+<script src="defaults.js?v=1797761470596"></script>
+<script src="config.js?v=1797761470596"></script>
+<script src="engine.js?v=1797761470596"></script>
+</body>
+</html>

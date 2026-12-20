@@ -8,7 +8,17 @@ window.SITE = {
     "image": "https://brhenja.github.io/Velin/icon.png",
     "icon": "icon.png",
     "ogTitle": "Velin — Launcher de Minecraft",
-    "twitterCard": "summary"
+    "twitterCard": "summary",
+    "alternates": [
+      {
+        "lang": "es",
+        "url": "https://brhenja.github.io/Velin/"
+      },
+      {
+        "lang": "en",
+        "url": "https://brhenja.github.io/Velin/en/"
+      }
+    ]
   },
   "brand": "Velin",
   "theme": {
@@ -27,8 +37,8 @@ window.SITE = {
     "btnHoverBottom": "#6b4322",
     "btnBorder": "#e0b27a",
     "btnText": "#fff6e4",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap",
-    "titleFont": "MedievalSharp",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+    "titleFont": "Cinzel",
     "displayFont": "Cinzel",
     "bodyFont": "Space Grotesk",
     "baseSize": 16,
@@ -39,11 +49,11 @@ window.SITE = {
   },
   "fx": {
     "boot": {
-      "enabled": true,
+      "enabled": false,
       "ms": 1000
     },
     "dust": {
-      "enabled": true,
+      "enabled": false,
       "max": 40,
       "color": "245,196,120"
     },
@@ -51,7 +61,7 @@ window.SITE = {
   },
   "audio": {
     "music": "",
-    "click": "audio/click.wav",
+    "click": "",
     "musicVolume": 0.28,
     "clickVolume": 0.5,
     "toggles": true
@@ -557,5 +567,19 @@ window.SITE = {
       ]
     }
   ],
-  "brandIcon": "icon.png"
+  "brandIcon": "icon.png",
+  "cta": {
+    "label": "Descargar",
+    "url": "#inicio",
+    "dl": "exe",
+    "blank": false
+  },
+  "langLink": {
+    "label": "EN",
+    "url": "en/",
+    "title": "English version"
+  },
+  "analytics": {
+    "goatcounter": "brhenja"
+  }
 };

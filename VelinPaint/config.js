@@ -29,8 +29,8 @@ window.SITE = {
     "btnHoverBottom": "#6b4322",
     "btnBorder": "#e0b27a",
     "btnText": "#fff6e4",
-    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap",
-    "titleFont": "MedievalSharp",
+    "fontsUrl": "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap",
+    "titleFont": "Cinzel",
     "displayFont": "Cinzel",
     "bodyFont": "Space Grotesk",
     "baseSize": 16,
@@ -48,5 +48,8 @@ window.SITE = {
       "label": "Velin",
       "url": "../Velin/"
     }
-  ]
+  ],
+  "analytics": {
+    "goatcounter": "brhenja"
+  }
 };

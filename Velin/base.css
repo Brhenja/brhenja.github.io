@@ -1,6 +1,6 @@
 /* Base compartida por Brhenja, Velin y VelinPaint: tokens del tema, tipografía, fondo, barra superior,
    tarjetas de vidrio, botones y chips. Los valores salen de config.js (theme) vía defaults.js.
-   Estética "medieval moderno": marrón madera, MedievalSharp para títulos, Cinzel para etiquetas, Space Grotesk para el texto. */
+   Estética "medieval moderno": marrón madera, Cinzel para títulos, Cinzel para etiquetas, Space Grotesk para el texto. */
 :root {
   --bg-dark: #1d1109; --bg-mid: #3a2412; --bg-light: #6b4521;
   --tan: #c4955f; --cream: #f1e2c4; --dim: #d3bd98;
@@ -8,7 +8,7 @@
   --boot-bg: #1d1109;
   --btn-top: #8f5d2d; --btn-bottom: #5f3a1b; --btn-hot-top: #9a6630; --btn-hot-bottom: #6b4322;
   --btn-border: #e0b27a; --btn-text: #fff6e4;
-  --title: "MedievalSharp", Georgia, serif;
+  --title: "Cinzel", Georgia, serif;
   --display: "Cinzel", Georgia, serif;
   --body: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
   --base-size: 16px;
@@ -110,6 +110,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tog:hover { background: rgb(var(--tan-rgb) / .22); opacity: 1; }
 .toggles { display: flex; gap: 8px; }
 
+.keycap[hidden] { display: none; }
+.lang-link { flex: none; font: 600 12px/1 var(--display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--dim); border: 1px solid var(--line); border-radius: 999px; padding: 9px 12px; transition: background .15s, color .15s; }
+.lang-link:hover { background: rgb(var(--tan-rgb) / .16); color: var(--cream); }
+.nav-end [hidden] { display: none; }
 @media (max-width: 900px) { .keycap { display: none; } }
 @media (hover: none) { .keycap { display: none; } }
 @media (max-width: 700px) {

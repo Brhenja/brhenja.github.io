@@ -1,10 +1,10 @@
 /* Valores por defecto de la configuración y utilidades compartidas por las tres páginas.
    Lo que no esté en config.js se toma de acá. */
 (function (root) {
-  var FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=MedievalSharp&family=Space+Grotesk:wght@400;500;600&display=swap";
+  var FONTS = "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap";
   var DEFAULTS = {
     mode: "",            // "" = página con el motor completo; "app" = HTML propio que solo usa el tema (VelinPaint)
-    meta: { lang: "es", title: "", description: "", url: "", image: "", icon: "icon.png", ogTitle: "", twitterCard: "summary" },
+    meta: { lang: "es", title: "", description: "", url: "", image: "", icon: "icon.png", ogTitle: "", twitterCard: "summary", alternates: [] },
     brand: "",
     brandIcon: "",       // imagen chica junto al nombre en la barra superior (vacío = sin imagen)
     theme: {
@@ -14,16 +14,19 @@
       btnTop: "#8f5d2d", btnBottom: "#5f3a1b", btnHoverTop: "#9a6630", btnHoverBottom: "#6b4322",
       btnBorder: "#e0b27a", btnText: "#fff6e4",
       fontsUrl: FONTS,
-      titleFont: "MedievalSharp", displayFont: "Cinzel", bodyFont: "Space Grotesk", baseSize: 16,
+      titleFont: "Cinzel", displayFont: "Cinzel", bodyFont: "Space Grotesk", baseSize: 16,
       radius: 14, glassBlur: 10, glassAlpha: 0.6, borderAlpha: 0.27
     },
     fx: {
-      boot: { enabled: true, ms: 1000 },
-      dust: { enabled: true, max: 40, color: "245,196,120" },
+      boot: { enabled: false, ms: 1000 },
+      dust: { enabled: false, max: 40, color: "245,196,120" },
       artGold: "36,58%,64%"
     },
     audio: { music: "", click: "", musicVolume: 0.28, clickVolume: 0.5, toggles: true },
     footer: [],
+    cta: { label: "", url: "", dl: "", blank: false },      // botón fijo en la barra superior (ej: Descargar)
+    langLink: { label: "", url: "", title: "" },            // enlace a otro idioma (ej: EN → en/)
+    analytics: { goatcounter: "" },                         // código de GoatCounter (estadísticas sin cookies)
     release: {
       enabled: false, repo: "", cacheMinutes: 60, locale: "es-AR",
       liveLabel: "Última versión {ver}", fallbackVer: "", fallbackDate: "", assets: {}
@@ -31,7 +34,7 @@
     ui: {
       prevLabel: "Categoría anterior", nextLabel: "Categoría siguiente", tabsLabel: "Categorías",
       soundGroup: "Sonido", music: "Música", musicTitle: "Música de fondo", sfx: "Sonido", sfxTitle: "Sonido de click",
-      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E"
+      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E", keyNav: false, close: "Cerrar"
     },
     aliases: {},
     news: [],
@@ -77,6 +80,22 @@
     }
   }
 
+  /* Estadísticas sin cookies (GoatCounter). Sin código no hace nada. */
+  var gcQueue = [], gcLast = "";
+  function siteAnalytics(a) {
+    var code = a && String(a.goatcounter || "").trim();
+    if (!code || !/^[a-z0-9-]+$/i.test(code) || /[?&]edit=1/.test(location.search) || root.__gc) return;
+    root.__gc = true;
+    var s = document.createElement("script"); s.async = true; s.src = "https://gc.zgo.at/count.js";
+    s.setAttribute("data-goatcounter", "https://" + code + ".goatcounter.com/count"); s.setAttribute("data-goatcounter-settings", '{"no_onload":true}');
+    s.onload = function () { gcQueue.splice(0).forEach(function (p) { root.goatcounter.count({ path: p }); }); };
+    document.head.appendChild(s);
+  }
+  function siteCount(p) {
+    if (!root.__gc || p === gcLast) return; gcLast = p;
+    if (root.goatcounter && root.goatcounter.count) root.goatcounter.count({ path: p }); else gcQueue.push(p);
+  }
+  root.siteAnalytics = siteAnalytics; root.siteCount = siteCount;
   root.SITE_DEFAULTS = DEFAULTS;
   root.siteMerge = merge;
   root.siteApplyTheme = applyTheme;
