@@ -75,12 +75,19 @@
   var BLOCKS = {
     /* Encabezado. Campos nuevos (opcionales): eyebrow, accent, lead, buttons, note, image, bg. Los viejos (icon, title, subtitle) siguen andando. */
     hero: function (b) {
-      var art = b.image ? '<img class="shot" src="' + esc(b.image) + '" alt="' + esc(b.imageAlt || "") + '">' : b.icon ? '<img class="ic" src="' + esc(b.icon) + '" alt="">' : "";
+      var sl = b.sides && b.sides.length ? b.sides : b.side ? [b.side] : [], sk = b.sides && b.sides.length ? "sides." : "side.";
+      var sideHtml = sl.map(function (sd, n) {
+        if (!sd || !(sd.title || sd.text)) return "";
+        var q = sk === "side." ? "side." : sk + n + ".", tg = sd.url ? "a" : "div";
+        return "<" + tg + ' class="side glass"' + (sd.url ? " " + linkAttrs(sd) : "") + ">" + (sd.image ? '<img src="' + esc(sd.image) + '" alt="">' : "") + eyebrow(sd.kicker, q + "kicker") +
+          (sd.title ? "<strong" + F(q + "title") + ">" + esc(sd.title) + "</strong>" : "") + (sd.text ? "<p" + F(q + "text") + ">" + inline(sd.text) + "</p>" : "") + (sd.url && sd.label ? '<span class="more">' + esc(sd.label) + " →</span>" : "") + "</" + tg + ">";
+      }).join(""), multi = sl.filter(function (x) { return x && (x.title || x.text); }).length > 1;
+      var art = sideHtml || (b.image ? '<img class="shot" src="' + esc(b.image) + '" alt="' + esc(b.imageAlt || "") + '">' : b.icon ? '<img class="ic" src="' + esc(b.icon) + '" alt="">' : "");
       var title = "<span" + F("title") + ">" + esc(b.title) + "</span>" + (b.accent ? ' <span class="acc"' + F("accent") + ">" + esc(b.accent) + "</span>" : "");
-      return '<section class="hero' + (art ? "" : " solo") + (b.bg ? " has-bg" : "") + '"' + (b.bg ? ' style="--hero-bg:url(\'' + esc(safeUrl(b.bg)).replace(/'/g, "%27") + '\')"' : "") + '><div class="hero-copy">' +
-        eyebrow(b.eyebrow, "eyebrow") + "<h1>" + title + "</h1>" + (b.subtitle ? '<div class="by"' + F("subtitle") + ">" + esc(b.subtitle) + "</div>" : "") +
-        (b.lead ? '<p class="lead"' + F("lead") + ">" + inline(b.lead) + "</p>" : "") + ((b.buttons || []).length ? btnRow(b.buttons) : "") +
-        (b.note ? '<p class="hero-note"' + F("note") + ">" + inline(b.note) + "</p>" : "") + "</div>" + (art ? '<div class="hero-art">' + art + "</div>" : "") + "</section>";
+      return '<section class="hero' + (art ? "" : " solo") + (multi ? " multi" : "") + (b.size === "big" ? " big" : "") + (b.bg ? " has-bg" : "") + '"' + (b.bg ? ' style="--hero-bg:url(\'' + esc(safeUrl(b.bg)).replace(/'/g, "%27") + '\')"' : "") + '><div class="hero-copy">' +
+        eyebrow(b.eyebrow, "eyebrow") + (b.titleIcon ? '<div class="titlerow"><h1>' + title + '</h1><img class="title-ic" src="' + esc(b.titleIcon) + '" alt=""></div>' : "<h1>" + title + "</h1>") + (b.subtitle ? '<div class="by"' + F("subtitle") + ">" + esc(b.subtitle) + "</div>" : "") +
+        (b.lead ? '<p class="lead' + (b.leadStyle === "plain" ? " lead-p" : "") + '"' + F("lead") + ">" + inline(b.lead) + "</p>" : "") + ((b.buttons || []).length ? btnRow(b.buttons) : "") +
+        (b.note ? '<p class="hero-note"' + F("note") + ">" + inline(b.note) + "</p>" : "") + "</div>" + (art ? '<div class="hero-art' + (multi ? " multi" : "") + '">' + art + "</div>" : "") + "</section>";
     },
     h1: function (b) { return heading("h1", b); },
     h2: function (b) { return heading("h2", b); },
@@ -164,6 +171,8 @@
   }
   chrome();
   var rootTitle = document.title;
+  (function () { var nv = $(".nav"); function f() { nv.classList.toggle("scrolled", window.scrollY > 8); } addEventListener("scroll", f, { passive: true }); f(); })();
+  if (EDIT) document.documentElement.classList.add("editing");
   function post(m) { try { parent.postMessage(m, location.origin); } catch (e) {} }
   function renderFooter() {
     var links = curSec ? [{ label: curSec.backLabel || ("← " + C.brand), url: "#" }] : (C.footer || []);
@@ -220,8 +229,17 @@
     });
   }
   buildPanels();
+  var ind = document.createElement("span"); ind.className = "pill-ind"; ind.setAttribute("aria-hidden", "true");
+  function moveInd() {
+    var c = cur(), t = c && c._tab;
+    if (!t || !t.isConnected || !t.offsetWidth) { ind.style.opacity = 0; return; }
+    ind.style.opacity = 1; ind.style.width = t.offsetWidth + "px"; ind.style.transform = "translateX(" + t.offsetLeft + "px)";
+    if (!ind.classList.contains("on")) requestAnimationFrame(function () { requestAnimationFrame(function () { ind.classList.add("on"); }); });
+  }
+  addEventListener("resize", moveInd);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveInd);
   function renderPills() {
-    pills.replaceChildren();
+    pills.replaceChildren(ind); ind.classList.remove("on");
     curList().forEach(function (c) {
       var b = document.createElement("button");
       b.className = "pill"; b.type = "button"; b.setAttribute("role", "tab");
@@ -235,7 +253,7 @@
   function build(cat) {
     (cat.items || []).forEach(function (it, i) {
       var A = it.art || {}, links = it.links || [], el = document.createElement(links.length ? "a" : "div");
-      el.className = "box" + (cat.wide ? " wide" : ""); el.tabIndex = 0; el.dataset.i = i;
+      el.className = "box" + (cat.wide ? " wide" : ""); el.tabIndex = 0; el.dataset.i = i; el.style.setProperty("--n", Math.min(i, 12));
       if (links.length) { el.href = safeUrl(links[0].url); if (newTab(links[0])) { el.target = "_blank"; el.rel = "noopener"; } else if (isImg(links[0].url) && !links[0].dl) el.setAttribute("data-zoom", ""); }
       el.setAttribute("aria-label", it.name || "");
       el.innerHTML = '<div class="thumb"><div class="art">' + art(A.a == null ? 28 : A.a, A.b == null ? 20 : A.b, A.motif, A.seed) + '</div><div class="glyph">' + esc(it.glyph) + '</div></div>' +
@@ -292,7 +310,7 @@
 
   /* Muestra la categoría i de la sección sec (null = menú principal) */
   function show(sec, i) {
-    if (sec !== curSec || !pills.children.length) {
+    if (sec !== curSec || !pills.querySelector(".pill")) {
       curSec = sec; renderPills();
       $(".brand-name").textContent = sec ? (sec.brand || sec.label) : C.brand;
       document.title = sec && sec.title ? sec.title : rootTitle;
@@ -306,6 +324,7 @@
     allCats(cats).forEach(function (c) { if (c._panel) c._panel.hidden = true; });
     l.forEach(function (c, k) { c._tab.setAttribute("aria-selected", k === i ? "true" : "false"); });
     var c = l[i]; c._panel.hidden = false;
+    moveInd();
     stage.scrollTop = 0; window.scrollTo(0, 0);
     if (isGrid(c)) select(c, c._sel || 0, false); else updateSpot();
     if (c._tab.scrollIntoView) c._tab.scrollIntoView({ block: "nearest", inline: "center" });

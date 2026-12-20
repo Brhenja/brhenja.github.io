@@ -109,13 +109,19 @@ window.SITE = {
       "when": "27 nov 2026",
       "title": "Velin 1.4.0",
       "text": "Nueva version de Velin, mejore la interfaz, saque la musica ya q es muy slop y tambien separe todo lo que no usa winforms en velin.core, para poder portearlo mas facil. Lo voy a portear a rust, y la 1.x va a quedar para c++ mientras que la 2.x va a quedar para la version rust.\n Cuando termina la version de rust voy a portearlo a linux jeje.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Nov 27, 2026",
+      "titleEn": "Velin 1.4.0",
+      "textEn": "New version of Velin: I improved the interface, dropped the music (it was just filler) and split everything that doesn't use WinForms into velin.core, to make it easier to port. I'm going to port it to Rust: 1.x stays in C++ and 2.x will be the Rust version.\nWhen the Rust version is done I'll port it to Linux, haha."
     },
     {
       "when": "20 nov 2026",
       "title": "Velin 1.3.0",
       "text": "Nueva versión de Velin: Versión de calidad: menos consumo, mejor soporte para pantallas con escala (HiDPI), analizador de crashes, capas y historial de skins, actualización de modpacks de CurseForge y arrastrar archivos fuera de la Vault.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Nov 20, 2026",
+      "titleEn": "Velin 1.3.0",
+      "textEn": "New quality-focused version of Velin: lower resource use, better support for scaled (HiDPI) displays, a crash analyzer, skin layers and history, CurseForge modpack updates and dragging files out of the Vault."
     },
     {
       "when": "En curso",
@@ -126,7 +132,10 @@ window.SITE = {
       "when": "11 nov 2026",
       "title": "Velin 1.2.0",
       "text": "Nueva version de Velin: Versión de comodidad e infraestructura: un solo .exe, avisos de actualización, accesos directos a instancias, 13 idiomas,\nfiltros en los buscadores, actualización de modpacks de Modrinth e importación desde otros launchers.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Nov 11, 2026",
+      "titleEn": "Velin 1.2.0",
+      "textEn": "New version of Velin focused on convenience and infrastructure: a single .exe, update notices, shortcuts to instances, 13 languages, filters in the search screens, Modrinth modpack updates and import from other launchers."
     },
     {
       "when": "6 nov 2026",
@@ -137,19 +146,28 @@ window.SITE = {
       "when": "4 nov 2026",
       "title": "Velin 1.1.1",
       "text": "Arregla bugs y agrega nuevas mini funciones: paginación, íconos en los detalles de los mods y un gestor de skins.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Nov 4, 2026",
+      "titleEn": "Velin 1.1.1",
+      "textEn": "Fixes bugs and adds small new features: pagination, icons in mod details and a skin manager."
     },
     {
       "when": "3 nov 2026",
       "title": "Velin 1.1.0",
       "text": "Velin ya soporta cuentas premium con el login de Microsoft. También suma detalles de mods, mejoras en la configuración, el tema B&W y soporte para GraalVM y Semeru.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Nov 3, 2026",
+      "titleEn": "Velin 1.1.0",
+      "textEn": "Velin now supports premium accounts with Microsoft login. It also adds mod details, settings improvements, the B&W theme and support for GraalVM and Semeru."
     },
     {
       "when": "21 oct 2026",
       "title": "Velin 1.0.0",
       "text": "Primera versión: instancias, loaders (Fabric, Forge, Quilt y NeoForge), Java automático, mods y modpacks de Modrinth y CurseForge, mundos, servidores y temas.",
-      "velin": true
+      "velin": true,
+      "whenEn": "Oct 21, 2026",
+      "titleEn": "Velin 1.0.0",
+      "textEn": "First release: instances, loaders (Fabric, Forge, Quilt and NeoForge), automatic Java, Modrinth and CurseForge mods and modpacks, worlds, servers and themes."
     },
     {
       "when": "21 oct 2026",
@@ -162,6 +180,11 @@ window.SITE = {
     {
       "file": "Velin/news.js",
       "only": "velin"
+    },
+    {
+      "file": "Velin/en/news.js",
+      "only": "velin",
+      "lang": "en"
     }
   ],
   "redirects": {
@@ -208,36 +231,12 @@ window.SITE = {
             "motif": "lozenge",
             "seed": 11
           }
-        },
-        {
-          "name": "Mi GitHub",
-          "glyph": "GH",
-          "icon": "github.png",
-          "iconRound": true,
-          "kind": "Perfil",
-          "year": "Brhenja",
-          "desc": "Todos mis repositorios y proyectos, con el código fuente abierto.",
-          "tags": [
-            "Código abierto"
-          ],
-          "links": [
-            {
-              "label": "Abrir perfil",
-              "url": "https://github.com/Brhenja"
-            }
-          ],
-          "art": {
-            "a": 36,
-            "b": 24,
-            "motif": "checker",
-            "seed": 37
-          }
         }
       ],
       "head": [
         {
           "type": "hero",
-          "eyebrow": "Portfolio",
+          "eyebrow": "",
           "title": "Brhenja",
           "lead": "Proyectos de Minecraft y optimización: un launcher y algunos videos.",
           "buttons": [
@@ -245,13 +244,32 @@ window.SITE = {
               "label": "Ver Velin",
               "url": "Velin/",
               "same": true
+            }
+          ],
+          "titleIcon": "icon.png",
+          "sides": [
+            {
+              "image": "github.png",
+              "kicker": "Perfil",
+              "title": "GitHub",
+              "text": "Velin y mis otros proyectos están en mi perfil, código abierto.",
+              "label": "Ver perfil",
+              "url": "https://github.com/Brhenja"
             },
             {
-              "label": "Mi GitHub",
-              "url": "https://github.com/Brhenja",
-              "ghost": true
+              "image": "youtube.svg",
+              "kicker": "Videos",
+              "title": "YouTube",
+              "text": "Reviews y videos de Velin en mi canal Brhenjaj.",
+              "label": "Ver canal",
+              "url": "https://www.youtube.com/@Brhenjaj"
             }
-          ]
+          ],
+          "size": "big"
+        },
+        {
+          "type": "h2",
+          "text": "Proyectos"
         }
       ]
     },
@@ -322,7 +340,7 @@ window.SITE = {
         },
         {
           "type": "p",
-          "text": "No son proyectos principales, pero andan y son gratis."
+          "text": "No son proyectos principales, pero son gratis."
         }
       ],
       "items": [
@@ -350,6 +368,85 @@ window.SITE = {
             "motif": "checker",
             "seed": 77
           }
+        },
+        {
+          "name": "VelinVoice",
+          "glyph": "VV",
+          "kind": "Sintetizador de voz",
+          "year": "Abandonado",
+          "desc": "Sintetizador de voz simple, inspirado en Loquendo. Proyecto abandonado, no esperes actualizaciones.",
+          "tags": [
+            "Voz",
+            "Abandonado"
+          ],
+          "links": [
+            {
+              "label": "Ver en GitHub",
+              "url": "https://github.com/Brhenja/VelinVoice"
+            }
+          ],
+          "art": {
+            "a": 30,
+            "b": 90,
+            "motif": "checker",
+            "seed": 31
+          }
+        },
+        {
+          "name": "Velin-Pal",
+          "glyph": "PAL",
+          "kind": "Asistente",
+          "year": "Abandonado",
+          "desc": "Asistente para cosas varias. Proyecto abandonado, no lo voy a actualizar por ahora.",
+          "tags": [
+            "Asistente",
+            "Abandonado"
+          ],
+          "links": [
+            {
+              "label": "Ver en GitHub",
+              "url": "https://github.com/Brhenja/Velin-Pal"
+            }
+          ],
+          "art": {
+            "a": 140,
+            "b": 200,
+            "motif": "checker",
+            "seed": 52
+          }
+        }
+      ]
+    },
+    {
+      "id": "proximamente",
+      "label": "Próximamente",
+      "type": "page",
+      "blocks": [
+        {
+          "type": "h1",
+          "eyebrow": "Lo que viene",
+          "text": "Próximamente"
+        },
+        {
+          "type": "p",
+          "text": "Proyectos que voy a hacer. Sin fechas: salen cuando salen."
+        },
+        {
+          "type": "defs",
+          "items": [
+            {
+              "term": "Velin",
+              "text": "Actualizaciones del launcher."
+            },
+            {
+              "term": "Mod de optimización",
+              "text": "Para Minecraft Java."
+            },
+            {
+              "term": "Sistema operativo",
+              "text": "Un proyecto largo, recién en idea."
+            }
+          ]
         }
       ]
     },

@@ -515,6 +515,22 @@ window.SITE = {
       ]
     },
     {
+      "id": "news",
+      "label": "News",
+      "type": "page",
+      "blocks": [
+        {
+          "type": "h1",
+          "eyebrow": "Releases",
+          "text": "News"
+        },
+        {
+          "type": "news",
+          "only": "velin"
+        }
+      ]
+    },
+    {
       "id": "contact",
       "label": "Contact",
       "type": "page",
@@ -563,5 +579,6 @@ window.SITE = {
   },
   "analytics": {
     "goatcounter": "brhenja"
-  }
+  },
+  "newsFile": "news.js"
 };
