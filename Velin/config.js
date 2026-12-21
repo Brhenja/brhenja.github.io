@@ -5,10 +5,10 @@ window.SITE = {
     "title": "Velin — Launcher de Minecraft by Brhenja",
     "description": "Velin es un launcher de Minecraft para gestionar instancias, mods, mundos y más.",
     "url": "https://brhenja.github.io/Velin/",
-    "image": "https://brhenja.github.io/Velin/icon.png",
+    "image": "https://brhenja.github.io/Velin/share.jpg",
     "icon": "icon.png",
     "ogTitle": "Velin — Launcher de Minecraft",
-    "twitterCard": "summary",
+    "twitterCard": "summary_large_image",
     "alternates": [
       {
         "lang": "es",

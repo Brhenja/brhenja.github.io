@@ -5,10 +5,10 @@ window.SITE = {
     "title": "Brhenja",
     "description": "Página personal de Brhenja: Velin, videos, novedades y contacto.",
     "url": "https://brhenja.github.io/",
-    "image": "https://brhenja.github.io/icon.png",
+    "image": "https://brhenja.github.io/share.jpg",
     "icon": "icon.png",
     "ogTitle": "Brhenja",
-    "twitterCard": "summary"
+    "twitterCard": "summary_large_image"
   },
   "brand": "Brhenja",
   "theme": {
@@ -94,8 +94,8 @@ window.SITE = {
   "aliases": {
     "paint": "extras",
     "velinpaint": "extras",
-    "contacto": "sobre-mi",
-    "proximamente": "sobre-mi"
+    "contacto": "sobre-mi@contacto",
+    "proximamente": "sobre-mi@proximamente"
   },
   "news": [
     {

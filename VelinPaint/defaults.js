@@ -34,7 +34,7 @@
     ui: {
       prevLabel: "Categoría anterior", nextLabel: "Categoría siguiente", tabsLabel: "Categorías",
       soundGroup: "Sonido", music: "Música", musicTitle: "Música de fondo", sfx: "Sonido", sfxTitle: "Sonido de click",
-      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E", keyNav: false, previews: false, lookAt: true, close: "Cerrar"
+      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E", keyNav: false, previews: false, lookAt: true, bgSwitch: true, close: "Cerrar"
     },
     aliases: {},
     news: [],
