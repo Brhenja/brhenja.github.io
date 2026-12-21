@@ -34,7 +34,7 @@
     ui: {
       prevLabel: "Categoría anterior", nextLabel: "Categoría siguiente", tabsLabel: "Categorías",
       soundGroup: "Sonido", music: "Música", musicTitle: "Música de fondo", sfx: "Sonido", sfxTitle: "Sonido de click",
-      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E", keyNav: false, close: "Cerrar"
+      copy: "Copiar", copied: "Copiado", selectIt: "Seleccionalo", toTop: "↑ Categorías", keyPrev: "Q", keyNext: "E", keyNav: false, previews: false, lookAt: true, close: "Cerrar"
     },
     aliases: {},
     news: [],
@@ -75,7 +75,7 @@
       "--glass-a": num(T.glassAlpha, 0.6), "--line-a": num(T.borderAlpha, 0.27)
     };
     for (var k in v) r.setProperty(k, v[k]);
-    var cl = document.documentElement.classList; cl.toggle("d25", T.depth === "d25"); cl.toggle("wood", T.bgStyle === "wood");
+    var cl = document.documentElement.classList; cl.toggle("d25", T.depth === "d25"); cl.toggle("wood", T.bgStyle === "wood"); cl.toggle("xmb", T.bgStyle === "xmb"); xmb(T.bgStyle === "xmb");
     if (T.fontsUrl && !document.querySelector('link[href="' + String(T.fontsUrl).replace(/"/g, "") + '"]')) {
       var l = document.createElement("link"); l.rel = "stylesheet"; l.href = T.fontsUrl; document.head.appendChild(l);
     }
@@ -99,6 +99,68 @@
   root.siteAnalytics = siteAnalytics; root.siteCount = siteCount;
   root.SITE_DEFAULTS = DEFAULTS;
   root.siteMerge = merge;
+
+  /* Fondo animado estilo XMB: ondas translucidas + particulas (canvas, liviano) */
+  var XS = null;
+  function xmb(on) {
+    if (typeof document === "undefined") return;
+    if (!on) { if (XS) { XS.stop(); XS = null; } return; }
+    if (XS) { XS.color(); return; }
+    var cv = document.createElement("canvas"); cv.id = "xmb-bg";
+    cv.setAttribute("aria-hidden", "true");
+    cv.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none";
+    document.body.insertBefore(cv, document.body.firstChild);
+    var cx = cv.getContext("2d"), W = 0, H = 0, raf = 0, last = 0, t0 = 0, rgb = [200, 160, 110], parts = [], dpr = 1;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function color() {
+      var v = getComputedStyle(document.documentElement).getPropertyValue("--tan-rgb").trim().split(/[ ,]+/).map(Number);
+      if (v.length === 3 && !v.some(isNaN)) rgb = v;
+    }
+    function size() {
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      W = cv.width = Math.round(innerWidth * dpr); H = cv.height = Math.round(innerHeight * dpr);
+      var n = innerWidth < 700 ? 28 : 60; parts = [];
+      for (var i = 0; i < n; i++) parts.push({ x: Math.random(), y: Math.random(), r: .6 + Math.random() * 2.2, v: .004 + Math.random() * .014, p: Math.random() * 6.28 });
+    }
+    function rg(a) { return "rgba(" + rgb[0] + "," + rgb[1] + "," + rgb[2] + "," + a + ")"; }
+    function frame(ts) {
+      var t = (ts - t0) / 1000;
+      cx.clearRect(0, 0, W, H);
+      cx.globalCompositeOperation = "lighter";
+      var bands = innerWidth < 700 ? 3 : 5;
+      for (var k = 0; k < bands; k++) {
+        var base = H * (.34 + k * .12), amp = H * (.05 + k * .012), f = 1.3 + k * .35, sp = .12 + k * .035, th = H * (.05 + .015 * k);
+        cx.beginPath();
+        var st = Math.max(8, Math.round(W / 70)), x, y;
+        for (x = 0; x <= W + st; x += st) { y = base + Math.sin(x / W * f * 6.28 + t * sp * 3 + k) * amp + Math.sin(x / W * 2.7 * 6.28 - t * sp * 2 + k * 2) * amp * .4; cx.lineTo(x, y); }
+        for (x = W + st; x >= 0; x -= st) { y = base + th + Math.sin(x / W * f * 6.28 + t * sp * 3 + k + .5) * amp + Math.sin(x / W * 2.7 * 6.28 - t * sp * 2 + k * 2 + .4) * amp * .4; cx.lineTo(x, y); }
+        cx.closePath();
+        var g = cx.createLinearGradient(0, base - amp, 0, base + th + amp);
+        g.addColorStop(0, rg(0)); g.addColorStop(.5, rg(.12 - k * .014)); g.addColorStop(1, rg(0));
+        cx.fillStyle = g; cx.fill();
+      }
+      for (var i = 0; i < parts.length; i++) {
+        var q = parts[i]; q.y -= q.v * (reduce ? 0 : 1) / 60 * 2; q.p += .02;
+        if (q.y < -.02) { q.y = 1.02; q.x = Math.random(); }
+        var px = (q.x + Math.sin(q.p + t * .3) * .01) * W, py = q.y * H, rr = q.r * dpr * 2.4;
+        var a = .22 + .18 * Math.sin(q.p * 1.7 + t);
+        var gg = cx.createRadialGradient(px, py, 0, px, py, rr * 3);
+        gg.addColorStop(0, rg(a)); gg.addColorStop(1, rg(0));
+        cx.fillStyle = gg; cx.beginPath(); cx.arc(px, py, rr * 3, 0, 6.283); cx.fill();
+      }
+    }
+    function loop(ts) {
+      raf = requestAnimationFrame(loop);
+      if (ts - last < 33) return; last = ts; frame(ts);
+    }
+    function start() { if (!raf && !reduce && !document.documentElement.classList.contains("editing")) raf = requestAnimationFrame(loop); }
+    function pause() { if (raf) { cancelAnimationFrame(raf); raf = 0; } }
+    function vis() { document.hidden ? pause() : start(); }
+    function rs() { size(); frame(performance.now()); }
+    color(); size(); t0 = performance.now(); frame(t0 + 4000); start();
+    document.addEventListener("visibilitychange", vis); addEventListener("resize", rs);
+    XS = { color: color, stop: function () { pause(); document.removeEventListener("visibilitychange", vis); removeEventListener("resize", rs); cv.remove(); } };
+  }
   root.siteApplyTheme = applyTheme;
   root.siteHexRgb = hexRgb;
   if (typeof module !== "undefined" && module.exports) module.exports = { DEFAULTS: DEFAULTS, merge: merge };

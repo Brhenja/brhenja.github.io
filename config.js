@@ -88,14 +88,10 @@ window.SITE = {
     "selectIt": "Seleccionalo",
     "toTop": "↑ Categorías",
     "keyPrev": "Q",
-    "keyNext": "E"
+    "keyNext": "E",
+    "previews": true
   },
   "aliases": {
-    "descargas": "velin/inicio",
-    "review": "velin/galeria",
-    "funciones": "velin/funciones",
-    "preguntas": "velin/preguntas",
-    "galeria": "velin/galeria",
     "paint": "extras",
     "velinpaint": "extras",
     "contacto": "sobre-mi",
@@ -241,13 +237,6 @@ window.SITE = {
           "eyebrow": "",
           "title": "Brhenja",
           "lead": "Proyectos de Minecraft y optimización: un launcher y algunos videos.",
-          "buttons": [
-            {
-              "label": "Ver Velin",
-              "url": "Velin/",
-              "same": true
-            }
-          ],
           "titleIcon": "icon.png",
           "sides": [
             {
@@ -274,12 +263,6 @@ window.SITE = {
           "text": "Proyectos"
         }
       ]
-    },
-    {
-      "id": "velin",
-      "label": "Velin",
-      "type": "link",
-      "url": "Velin/"
     },
     {
       "id": "videos",

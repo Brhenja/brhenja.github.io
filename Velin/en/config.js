@@ -103,7 +103,6 @@ window.SITE = {
     "close": "Close"
   },
   "aliases": {
-    "downloads": "home",
     "review": "gallery"
   },
   "redirects": {},
@@ -125,11 +124,6 @@ window.SITE = {
               "label": "Download for Windows",
               "url": "https://github.com/Brhenja/Velin/releases/download/v1.0.0/VelinSetup-1.0.0.exe",
               "dl": "exe"
-            },
-            {
-              "label": "See features",
-              "url": "#features",
-              "ghost": true
             }
           ],
           "note": "Latest version **{ver}** · {date}",
@@ -189,10 +183,16 @@ window.SITE = {
               "label": "See features"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "downloads",
+      "label": "Downloads",
+      "type": "page",
+      "blocks": [
         {
-          "type": "h2",
-          "eyebrow": "Windows 10 or 11, 64-bit",
+          "type": "h1",
           "text": "Downloads"
         },
         {
@@ -567,9 +567,9 @@ window.SITE = {
   ],
   "brandIcon": "icon.png",
   "cta": {
-    "label": "Download",
-    "url": "#home",
-    "dl": "exe",
+    "label": "",
+    "url": "",
+    "dl": "",
     "blank": false
   },
   "langLink": {
